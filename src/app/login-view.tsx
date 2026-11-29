@@ -7,6 +7,15 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/lib/supabase-client';
+import { LINK_PRIVASI, LINK_SYARAT, VERSI_KETENTUAN } from '@/lib/legal';
+
+/**
+ * Mencatat log di database tanpa menunggu hasilnya. Kegagalan pencatatan
+ * tidak boleh menghalangi pengguna masuk atau mendaftar.
+ */
+function catatLog(fn: string, args?: Record<string, unknown>) {
+  void Promise.resolve(supabase.rpc(fn, args)).catch(() => undefined);
+}
 
 const emailField = z.string().trim().min(1, 'Email wajib diisi').email('Format email tidak valid');
 
@@ -14,9 +23,6 @@ const loginSchema = z.object({
   email: emailField,
   password: z.string().min(1, 'Password wajib diisi'),
 });
-
-/** Versi dokumen Syarat & Ketentuan serta Kebijakan Privasi yang disetujui. Ganti saat dokumen berubah. */
-const VERSI_KETENTUAN = 'TOS-PRIVASI-2026-11-27';
 
 const signupSchema = z.object({
   name: z.string().trim().min(2, 'Nama minimal 2 karakter').max(80, 'Nama terlalu panjang'),
@@ -67,7 +73,12 @@ export function LoginView() {
     });
     setBusy(false);
     // Sukses: onAuthStateChange di useSession memindahkan pengguna ke aplikasi.
-    if (error) toast.error('Gagal masuk', { description: translateAuthError(error.message) });
+    if (error) {
+      catatLog('catat_masuk_gagal');
+      toast.error('Gagal masuk', { description: translateAuthError(error.message) });
+      return;
+    }
+    catatLog('catat_masuk');
   }
 
   async function onSignup(values: SignupValues) {
@@ -88,6 +99,8 @@ export function LoginView() {
       toast.error('Gagal daftar', { description: translateAuthError(error.message) });
       return;
     }
+    // IP dan user-agent dicatat ke baris persetujuan pendaftaran (signUp tidak meneruskan header request).
+    if (data.user) catatLog('catat_ip_pendaftaran', { p_user: data.user.id });
     // Jika konfirmasi email aktif, belum ada sesi. Minta pengguna konfirmasi dulu.
     if (!data.session) {
       toast.success('Pendaftaran berhasil', { description: 'Cek email Anda untuk konfirmasi, lalu masuk.' });
@@ -143,7 +156,7 @@ export function LoginView() {
 
             <p className="mt-6 flex items-center gap-2 text-xs font-semibold text-[#5b6f99]">
               <ShieldCheck className="h-4 w-4 text-[#2563eb]" />
-              Data hanya bisa diakses oleh akun Anda
+              Data Anda hanya bisa dibaca oleh akun Anda. Aktivitas akun dicatat untuk keamanan.
             </p>
 
             <Illustration />
@@ -251,9 +264,16 @@ export function LoginView() {
                       {...signupForm.register('setuju')}
                     />
                     <span>
-                      Saya telah membaca, memahami, dan menyetujui Syarat & Ketentuan serta Kebijakan Privasi Hepeng History.
-                      Saya memahami bahwa seluruh data yang saya input bersifat privat dan hanya dapat diakses oleh akun saya sendiri,
-                      serta keamanan kredensial dan perangkat pribadi merupakan tanggung jawab saya.
+                      Saya telah membaca dan menyetujui{' '}
+                      <a href={LINK_SYARAT} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#2563eb] underline" onClick={(e) => e.stopPropagation()}>
+                        Syarat & Ketentuan
+                      </a>{' '}
+                      dan{' '}
+                      <a href={LINK_PRIVASI} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#2563eb] underline" onClick={(e) => e.stopPropagation()}>
+                        Kebijakan Privasi
+                      </a>{' '}
+                      Hepeng History. Saya memahami bahwa IP dan waktu aktivitas akun dicatat untuk keamanan, dan bahwa data saya
+                      hanya dapat dibaca oleh akun saya. Super admin hanya dapat melihat catatan keamanan, bukan isi data transaksi saya.
                     </span>
                   </label>
                   {signupErr.setuju && <p className="text-xs font-medium text-red-600">{signupErr.setuju.message}</p>}
