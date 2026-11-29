@@ -4,6 +4,7 @@ import { MasterKategoriSettings } from '@/app/master-kategori-settings';
 import { BerulangSettings } from '@/app/berulang-settings';
 import { ResetDataSettings } from '@/components/reset-data-settings';
 import { NotifikasiSettings } from '@/app/notifikasi-settings';
+import { ImporSheetSettings } from '@/components/impor-sheet-settings';
 
 interface Props {
   onSaved?: () => void;
@@ -51,6 +52,8 @@ export function SettingsView({ onSaved }: Props) {
       </Card>
 
       <MasterKategoriSettings />
+
+      <ImporSheetSettings onImported={() => onSaved?.()} />
 
       <BerulangSettings />
 
