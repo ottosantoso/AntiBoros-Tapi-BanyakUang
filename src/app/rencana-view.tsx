@@ -174,6 +174,7 @@ export function RencanaView() {
                 )}
               >
                 {monthLabel(r.bulan)}
+                {r.nama && r.nama !== monthLabel(r.bulan) ? ` · ${r.nama}` : ''}
               </button>
             ))}
           </div>
