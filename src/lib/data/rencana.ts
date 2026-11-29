@@ -79,7 +79,7 @@ function mapModel(value: string | null): ModelKode {
 }
 
 function messageFor(error: { code?: string; message: string }): string {
-  if (error.code === '23505') return 'Sudah ada rencana untuk bulan ini.';
+  if (error.code === '23505') return 'Bulan ini sudah punya rencana yang aktif atau ditutup. Tutup atau ubah rencana itu dulu.';
   if (error.code === '23514') return 'Persentase model harus berjumlah 100%.';
   return error.message;
 }
