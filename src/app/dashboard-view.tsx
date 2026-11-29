@@ -578,6 +578,7 @@ function buildSummary(data: DashboardData): AnalisaData {
     tren: data.trenBulanan ?? [],
     sumberPemasukan: [],
     transfer: { jumlah: 0, total: 0, biayaAdmin: 0 },
+    penyesuaian: { masuk: 0, keluar: 0 },
   };
 }
 
