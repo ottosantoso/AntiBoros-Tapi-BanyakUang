@@ -268,12 +268,11 @@ export function LoginView() {
                       <a href={LINK_SYARAT} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#2563eb] underline" onClick={(e) => e.stopPropagation()}>
                         Syarat & Ketentuan
                       </a>{' '}
-                      dan{' '}
+                      serta{' '}
                       <a href={LINK_PRIVASI} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#2563eb] underline" onClick={(e) => e.stopPropagation()}>
                         Kebijakan Privasi
                       </a>{' '}
-                      Hepeng History. Saya memahami bahwa IP dan waktu aktivitas akun dicatat untuk keamanan, dan bahwa data saya
-                      hanya dapat dibaca oleh akun saya. Super admin hanya dapat melihat catatan keamanan, bukan isi data transaksi saya.
+                      Hepeng History, termasuk pencatatan aktivitas akun untuk keamanan dan perlindungan privasi data keuangan pribadi saya.
                     </span>
                   </label>
                   {signupErr.setuju && <p className="text-xs font-medium text-red-600">{signupErr.setuju.message}</p>}
