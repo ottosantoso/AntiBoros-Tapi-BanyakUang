@@ -21,6 +21,7 @@ import { AiScannerPage } from '@/app/ai-scanner-page';
 import { AiCenterView } from '@/app/ai-center-view';
 import { SettingsView } from '@/app/settings-view';
 import { LoginView, SetPasswordView } from '@/app/login-view';
+import { PersetujuanGate } from '@/components/persetujuan-gate';
 import { supabase, supabaseConfigured } from '@/lib/supabase-client';
 import { useSession } from '@/lib/use-session';
 import { isAdmin as cekIsAdmin } from '@/lib/data';
@@ -50,7 +51,11 @@ function AuthGate() {
   if (!session) return <LoginView />;
   if (recovery) return <SetPasswordView onDone={clearRecovery} />;
   const userName = (session.user.user_metadata?.name as string | undefined) ?? '';
-  return <Workspace userName={userName} userEmail={session.user.email ?? ''} />;
+  return (
+    <PersetujuanGate>
+      <Workspace userName={userName} userEmail={session.user.email ?? ''} />
+    </PersetujuanGate>
+  );
 }
 
 function Workspace({ userName, userEmail }: { userName: string; userEmail: string }) {
