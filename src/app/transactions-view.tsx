@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDownLeft, ArrowLeftRight, ArrowUpRight, CalendarDays, ChevronDown, Download, FileSearch2, FileSpreadsheet, FileText, ListFilter, Loader2, PlusCircle, Search, SlidersHorizontal, Trash2, WalletCards, X } from 'lucide-react';
+import { ArrowDownLeft, ArrowLeftRight, ArrowUpRight, CalendarDays, ChevronDown, Download, FileSearch2, FileSpreadsheet, FileText, ListFilter, Loader2, PlusCircle, RefreshCw, Search, SlidersHorizontal, Trash2, WalletCards, X } from 'lucide-react';
 import { toast } from 'sonner';
 import type { DashboardData, Transaction, WalletTransfer } from '@/lib/types';
 import type { TransactionSection } from '@/app/views';
@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
-import { TransactionTable } from '@/components/transaction-table';
+import { TransactionTable, type SortDir, type SortKey } from '@/components/transaction-table';
 import { PaginationBar, usePagination } from '@/components/pagination-bar';
 import { cn } from '@/lib/utils';
 import { formatIDR } from '@/lib/format';
@@ -30,6 +30,7 @@ import {
   matchesJenis,
   parseNominal,
   txEffect,
+  txJenis,
   type JenisFilter,
 } from '@/lib/transaction-view';
 
@@ -119,6 +120,8 @@ export function TransactionsView({
   const [dateOpen, setDateOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [pageSize, setPageSize] = useState(10);
+  const [sortKey, setSortKey] = useState<SortKey>('tanggal');
+  const [sortDir, setSortDir] = useState<SortDir>('desc');
 
   const allTransactions = useMemo(() => data.transaksi ?? [], [data.transaksi]);
   // Transaksi yang sedang menunggu penghapusan disembunyikan dari tampilan, tapi tetap dihitung untuk saldo.
@@ -201,9 +204,51 @@ export function TransactionsView({
     [filtered, transferRows],
   );
 
-  // Halaman kembali ke 1 setiap filter atau jumlah baris per halaman berubah.
-  const filterKey = [effectiveJenis, kategori, wallet, fromDate, toDate, minNominal, maxNominal, query, pageSize].join('|');
-  const tablePage = usePagination(filtered, pageSize, filterKey);
+  // Klik header kolom: kolom yang sama membalik arah, kolom lain mulai dari arah yang paling masuk akal.
+  const handleSort = (kolom: SortKey) => {
+    if (kolom === sortKey) {
+      setSortDir((arah) => (arah === 'asc' ? 'desc' : 'asc'));
+      return;
+    }
+    setSortKey(kolom);
+    setSortDir(kolom === 'keterangan' || kolom === 'kategori' || kolom === 'dompet' || kolom === 'jenis' ? 'asc' : 'desc');
+  };
+
+  const sorted = useMemo(() => {
+    const arah = sortDir === 'asc' ? 1 : -1;
+    const nilai = (tx: Transaction): string | number => {
+      switch (sortKey) {
+        case 'tanggal':
+          return tx.tanggal;
+        case 'keterangan':
+          return tx.deskripsi.toLowerCase();
+        case 'kategori':
+          return isTransfer(tx) ? '' : (tx.kategori ?? '').toLowerCase();
+        case 'dompet':
+          return tx.dompet.toLowerCase();
+        case 'jenis':
+          return txJenis(tx);
+        case 'nominal':
+          return tx.nominal;
+        case 'saldo':
+          return tx.id ? (balances.get(tx.id) ?? 0) : 0;
+        default:
+          return '';
+      }
+    };
+    return [...filtered].sort((a, b) => {
+      const va = nilai(a);
+      const vb = nilai(b);
+      const selisih = typeof va === 'number' && typeof vb === 'number' ? va - vb : String(va).localeCompare(String(vb), 'id');
+      if (selisih !== 0) return selisih * arah;
+      // Seri: tanggal terbaru di atas.
+      return b.tanggal.localeCompare(a.tanggal);
+    });
+  }, [balances, filtered, sortDir, sortKey]);
+
+  // Halaman kembali ke 1 setiap filter, urutan, atau jumlah baris per halaman berubah.
+  const filterKey = [effectiveJenis, kategori, wallet, fromDate, toDate, minNominal, maxNominal, query, pageSize, sortKey, sortDir].join('|');
+  const tablePage = usePagination(sorted, pageSize, filterKey);
 
   const activeFilterCount = [
     effectiveJenis !== 'all' && txSection === 'all',
@@ -589,6 +634,17 @@ export function TransactionsView({
                   <p className="text-xs font-medium text-[#5b6f99]">{loading ? 'Memuat transaksi...' : `${filtered.length} transaksi ditemukan`}</p>
                 </div>
               </div>
+              <div className="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={onChanged}
+                  disabled={loading}
+                  aria-label="Muat ulang transaksi"
+                  title="Muat ulang transaksi"
+                  className="grid h-8 w-8 place-items-center rounded-lg border border-[#dbeafe] bg-white text-[#2563eb] transition hover:bg-[#eff6ff] disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <RefreshCw className={cn('h-4 w-4', loading && 'animate-spin')} aria-hidden="true" />
+                </button>
               <label className="flex items-center gap-2 text-xs font-bold text-[#5b6f99]">
                 Tampilkan per halaman
                 <select
@@ -602,6 +658,7 @@ export function TransactionsView({
                   ))}
                 </select>
               </label>
+              </div>
             </div>
 
             {loading ? (
@@ -611,7 +668,15 @@ export function TransactionsView({
                 ))}
               </div>
             ) : filtered.length ? (
-              <TransactionTable rows={tablePage.pageItems} balances={balances} onEdit={openEdit} onDelete={handleDelete} />
+              <TransactionTable
+                rows={tablePage.pageItems}
+                balances={balances}
+                onEdit={openEdit}
+                onDelete={handleDelete}
+                sortKey={sortKey}
+                sortDir={sortDir}
+                onSort={handleSort}
+              />
             ) : (
               <EmptyTransactions hasAnyTransactions={transactions.length > 0} onAdd={() => openCreate(defaultTab)} actionLabel={actions[0].label} />
             )}

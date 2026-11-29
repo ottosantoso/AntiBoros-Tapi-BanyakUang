@@ -1,9 +1,12 @@
-import { ArrowDownLeft, ArrowLeftRight, ArrowUpRight, Pencil, SlidersHorizontal, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowDownLeft, ArrowLeftRight, ArrowUp, ArrowUpDown, ArrowUpRight, Pencil, SlidersHorizontal, Trash2 } from 'lucide-react';
 import type { Transaction } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { formatIDR } from '@/lib/format';
 import { walletGlyph } from '@/lib/wallets';
 import { isTransfer, txJenis, type Jenis } from '@/lib/transaction-view';
+
+export type SortKey = 'tanggal' | 'keterangan' | 'kategori' | 'dompet' | 'jenis' | 'nominal' | 'saldo';
+export type SortDir = 'asc' | 'desc';
 
 /** Kolom: Tanggal, Keterangan, Kategori, Dompet, Jenis, Nominal, Saldo Setelah, Aksi. */
 const GRID =
@@ -101,15 +104,52 @@ function RowActions({ tx, onEdit, onDelete }: { tx: Transaction; onEdit: (tx: Tr
   );
 }
 
+function SortHeader({
+  label,
+  kolom,
+  aktif,
+  arah,
+  onSort,
+  align,
+}: {
+  label: string;
+  kolom: SortKey;
+  aktif: SortKey;
+  arah: SortDir;
+  onSort: (kolom: SortKey) => void;
+  align?: 'right';
+}) {
+  const isAktif = aktif === kolom;
+  const Icon = !isAktif ? ArrowUpDown : arah === 'asc' ? ArrowUp : ArrowDown;
+  return (
+    <button
+      type="button"
+      onClick={() => onSort(kolom)}
+      aria-label={`Urutkan berdasarkan ${label}`}
+      className={cn(
+        'inline-flex w-full items-center gap-1 text-[11px] font-extrabold transition hover:text-[#172554]',
+        align === 'right' && 'justify-end',
+        isAktif ? 'text-[#172554]' : 'text-[#5b6f99]',
+      )}
+    >
+      {label}
+      <Icon className={cn('h-3 w-3 shrink-0', !isAktif && 'opacity-40')} aria-hidden="true" />
+    </button>
+  );
+}
+
 export interface TransactionTableProps {
   rows: Transaction[];
   /** Saldo dompet setelah tiap transaksi, key-nya id transaksi. */
   balances: Map<string, number>;
   onEdit: (tx: Transaction) => void;
   onDelete: (tx: Transaction) => void;
+  sortKey: SortKey;
+  sortDir: SortDir;
+  onSort: (kolom: SortKey) => void;
 }
 
-export function TransactionTable({ rows, balances, onEdit, onDelete }: TransactionTableProps) {
+export function TransactionTable({ rows, balances, onEdit, onDelete, sortKey, sortDir, onSort }: TransactionTableProps) {
   return (
     <>
       {/* Desktop dan tablet lebar: tabel. Scroll horizontal hanya di dalam kartu, tidak di seluruh halaman. */}
@@ -117,13 +157,13 @@ export function TransactionTable({ rows, balances, onEdit, onDelete }: Transacti
         <div className="overflow-x-auto">
           <div className="min-w-[1000px]">
             <div className={cn('grid items-center gap-3 border-b border-[#dbeafe] px-3 pb-2 text-[11px] font-extrabold text-[#5b6f99]', GRID)}>
-              <span>Tanggal</span>
-              <span>Keterangan</span>
-              <span>Kategori</span>
-              <span>Dompet</span>
-              <span>Jenis</span>
-              <span className="text-right">Nominal</span>
-              <span className="text-right">Saldo Setelah</span>
+              <SortHeader label="Tanggal" kolom="tanggal" aktif={sortKey} arah={sortDir} onSort={onSort} />
+              <SortHeader label="Keterangan" kolom="keterangan" aktif={sortKey} arah={sortDir} onSort={onSort} />
+              <SortHeader label="Kategori" kolom="kategori" aktif={sortKey} arah={sortDir} onSort={onSort} />
+              <SortHeader label="Dompet" kolom="dompet" aktif={sortKey} arah={sortDir} onSort={onSort} />
+              <SortHeader label="Jenis" kolom="jenis" aktif={sortKey} arah={sortDir} onSort={onSort} />
+              <SortHeader label="Nominal" kolom="nominal" aktif={sortKey} arah={sortDir} onSort={onSort} align="right" />
+              <SortHeader label="Saldo Setelah" kolom="saldo" aktif={sortKey} arah={sortDir} onSort={onSort} align="right" />
               <span className="text-right">Aksi</span>
             </div>
             <ul>
