@@ -3,525 +3,211 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Syarat & Ketentuan Pembukaan Akun serta Kebijakan Privasi · Hepeng History</title>
+  <title>Kebijakan Privasi · Hepeng History</title>
   <style>
-  :root {
-    --navy: #14264a;
-    --navy-2: #1d3765;
-    --ink: #1d2b45;
-    --muted: #65738b;
-    --paper: #fffefa;
-    --canvas: #edf1f7;
-    --line: #dce3ed;
-    --gold: #b89555;
-    --gold-soft: #f5efdf;
-    --blue-soft: #edf4ff;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    color: var(--ink);
-    background:
-      radial-gradient(circle at 12% 8%, rgba(184,149,85,.09), transparent 24rem),
-      linear-gradient(135deg, #f4f6fa 0%, var(--canvas) 55%, #e9eef6 100%);
-    font: 15px/1.8 "Inter", "Segoe UI", Roboto, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  .sitebar {
-    width: 100%;
-    min-height: 66px;
-    padding: 12px max(22px, calc((100% - 1120px)/2));
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    color: #fff;
-    background: #101f3c;
-    border-bottom: 3px solid var(--gold);
-  }
-  .brand { display:flex; align-items:center; gap:12px; min-width:0; }
-  .brand-mark {
-    width: 38px; height: 38px; display:grid; place-items:center;
-    border: 1px solid rgba(255,255,255,.28); border-radius: 11px;
-    color: #fff; font-weight: 800; font-size: 19px;
-    background: linear-gradient(145deg,#3478e8,#17449a);
-    box-shadow: 0 5px 14px rgba(0,0,0,.2);
-  }
-  .brand-name { font-weight:800; letter-spacing:.02em; line-height:1.2; }
-  .brand-sub { display:block; margin-top:3px; color:#c6d2e8; font-size:11px; font-weight:500; }
-  .sitebar-tag {
-    padding: 6px 11px; border:1px solid rgba(222,195,137,.45);
-    border-radius:999px; color:#ead8ad; font-size:10px; font-weight:800;
-    letter-spacing:.13em; text-transform:uppercase; white-space:nowrap;
-  }
-  main { max-width: 1040px; margin: 34px auto 64px; padding: 0 20px; }
-  .kartu {
-    position:relative; overflow:hidden;
-    background:var(--paper); border:1px solid #d9dfeb;
-    border-radius:5px; padding:0 58px 48px;
-    box-shadow: 0 18px 55px rgba(20,38,74,.10), 0 2px 8px rgba(20,38,74,.04);
-  }
-  .kartu::before {
-    content:"§"; position:absolute; z-index:0; pointer-events:none;
-    top:390px; right:34px; color:rgba(184,149,85,.045);
-    font: bold 300px/1 Georgia, "Times New Roman", serif;
-  }
-  .kartu > * { position:relative; z-index:1; }
-  .doc-header {
-    position:relative; margin:0 -58px 30px; padding:42px 58px 30px;
-    color:#fff; background:
-      radial-gradient(circle at 85% 20%, rgba(255,255,255,.12), transparent 15rem),
-      linear-gradient(115deg,#13264a 0%,#1c3765 65%,#25477b 100%);
-    border-bottom:4px solid var(--gold);
-  }
-  .doc-header::after {
-    content:"§"; position:absolute; right:58px; top:8px;
-    color:rgba(255,255,255,.07); font:180px/.9 Georgia,serif;
-    pointer-events:none;
-  }
-  .doc-kicker {
-    display:inline-flex; align-items:center; gap:8px;
-    margin-bottom:16px; padding:6px 11px;
-    color:#f0dfba; border:1px solid rgba(221,194,137,.5);
-    border-radius:3px; background:rgba(255,255,255,.06);
-    font-size:10px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
-  }
-  .doc-kicker::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--gold); }
-  h1 {
-    max-width:820px; margin:0 0 23px; color:#fff;
-    font:700 clamp(24px,3.1vw,35px)/1.25 Georgia,"Times New Roman",serif;
-    letter-spacing:-.025em;
-  }
-  .meta-grid {
-    position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:0; overflow:hidden; border:1px solid rgba(255,255,255,.22);
-    background:rgba(7,20,43,.24); border-radius:4px;
-  }
-  .meta-grid div { padding:13px 16px; color:#e2e9f5; font-size:12px; border-bottom:1px solid rgba(255,255,255,.13); }
-  .meta-grid div:nth-child(odd) { border-right:1px solid rgba(255,255,255,.13); }
-  .meta-grid div:nth-last-child(-n+2) { border-bottom:0; }
-  .meta-grid div strong {
-    display:block; margin-bottom:3px; color:#d8c18f;
-    font-size:9px; font-weight:800; letter-spacing:.11em; text-transform:uppercase;
-  }
-  .meta-grid code { color:#fff; background:rgba(255,255,255,.12); }
-  p { margin:0 0 14px; color:#293750; text-align:justify; }
-  strong { color:#172947; }
-  em { color:#41516c; }
-  .catatan {
-    margin:22px 0 30px; padding:17px 20px;
-    color:#33435e; background:linear-gradient(100deg,#f8f4e9,#fbfaf6);
-    border:1px solid #e9dfc8; border-left:4px solid var(--gold);
-    border-radius:3px; font-size:14px;
-  }
-  .catatan strong { color:#795d2b; }
-  .bagian-title {
-    display:flex; align-items:center; gap:12px;
-    margin:44px 0 18px; padding:12px 15px;
-    color:#fff; background:linear-gradient(100deg,#172c50,#244574);
-    border-left:4px solid var(--gold); border-radius:2px;
-    font-size:12px; line-height:1.5; font-weight:800;
-    letter-spacing:.09em; text-transform:uppercase;
-  }
-  .bagian-title::before {
-    content:""; flex:0 0 7px; width:7px; height:7px;
-    background:var(--gold); transform:rotate(45deg);
-  }
-  h2 {
-    margin:28px 0 12px; padding-bottom:8px;
-    color:#172b4d; border-bottom:1px solid #e5e9f0;
-    font:700 18px/1.4 Georgia,"Times New Roman",serif;
-    letter-spacing:-.01em;
-  }
-  ol, ul { margin:9px 0 17px; padding-left:26px; }
-  li { margin:0 0 10px; padding-left:4px; color:#293750; text-align:justify; }
-  li::marker { color:var(--gold); font-weight:800; }
-  ol ol { list-style-type: lower-alpha; margin-top: 8px; margin-bottom: 10px; }
-  ol ol ol { list-style-type: lower-roman; margin-top: 6px; margin-bottom: 8px; }
-  a { color:#2459a6; text-decoration:underline; text-underline-offset:2px; }
-  .penutup {
-    margin-top:38px; padding:22px 23px;
-    color:#34435d; background:#f2f5fa;
-    border:1px solid #dce4ef; border-top:3px solid var(--gold);
-    font-size:14px; text-align:justify;
-  }
-  .penutup strong { color:#172b4d; }
-  code {
-    font:600 12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    padding:3px 7px; color:#274d83; background:#edf2fa;
-    border:1px solid #dce5f2; border-radius:3px; overflow-wrap:anywhere;
-  }
-  .doc-footer {
-    max-width:1040px; margin:-43px auto 30px; padding:0 20px;
-    color:#718099; font-size:11px;
-  }
-  .doc-footer-inner {
-    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
-    padding:15px 4px; border-top:1px solid #cfd8e6;
-  }
-  @media (max-width:700px) {
-    .sitebar { padding:11px 16px; }
-    .sitebar-tag { font-size:9px; letter-spacing:.07em; }
-    main { margin:18px auto 55px; padding:0 10px; }
-    .kartu { padding:0 22px 30px; }
-    .doc-header { margin:0 -22px 23px; padding:30px 22px 24px; }
-    .doc-header::after { right:18px; font-size:120px; }
-    .meta-grid { grid-template-columns:1fr; }
-    .meta-grid div, .meta-grid div:nth-child(odd) { border-right:0; border-bottom:1px solid rgba(255,255,255,.13); }
-    .meta-grid div:last-child { border-bottom:0; }
-    .bagian-title { font-size:10px; padding:11px 12px; }
-    h2 { font-size:16px; }
-    p, li { text-align:left; }
-    .kartu::before { right:8px; font-size:190px; }
-  }
-  @media print {
-    @page { size:A4; margin:17mm 16mm 18mm; }
-    body { background:#fff; font-size:10.5pt; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
-    .sitebar { display:none; }
-    main { max-width:none; margin:0; padding:0; }
-    .kartu { overflow:visible; border:0; border-radius:0; padding:0; box-shadow:none; }
-    .doc-header { margin:0 0 20px; padding:26px 30px 22px; break-inside:avoid; }
-    .doc-header::after { right:25px; }
-    .meta-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .bagian-title { break-after:avoid; margin-top:25px; }
-    h2 { break-after:avoid; }
-    li, p { orphans:3; widows:3; }
-    .catatan, .penutup { break-inside:avoid; }
-    .doc-footer { margin:0; padding:0; max-width:none; }
-    .doc-footer-inner { border-top:1px solid #b8c2d1; }
-  }
-</style>
+    :root { color-scheme: light dark; --fg: #0f1a3a; --muted: #4b5b80; --bg: #f7f9ff; --card: #ffffff; --accent: #2563eb; --line: #dbe3f5; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --fg: #e6ecff; --muted: #a7b4d6; --bg: #0b1226; --card: #121b36; --accent: #60a5fa; --line: #26335a; }
+    }
+    :root[data-theme="dark"] { --fg: #e6ecff; --muted: #a7b4d6; --bg: #0b1226; --card: #121b36; --accent: #60a5fa; --line: #26335a; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.7 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+    .kartu { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px; }
+    h2 { font-size: 19px; margin: 36px 0 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+    h3 { font-size: 16px; margin: 22px 0 6px; }
+    p, li { color: var(--fg); }
+    .meta { color: var(--muted); font-size: 13px; margin: 0 0 4px; }
+    .judul { font-size: 15px; font-weight: 600; margin: 4px 0 0; }
+    a { color: var(--accent); }
+    ul { padding-left: 20px; }
+  </style>
 </head>
 <body>
-  <div class="sitebar">
-    <div class="brand">
-      <div class="brand-mark">H</div>
-      <div><div class="brand-name">Hepeng History</div><span class="brand-sub">Dokumen Legal &amp; Pelindungan Data</span></div>
-    </div>
-    <div class="sitebar-tag">Dokumen Resmi · Indonesia</div>
-  </div>
 <main>
-  <article class="kartu">
-    <header class="doc-header">
-      <span class="doc-kicker">Perjanjian Elektronik Pembukaan &amp; Penggunaan Akun Digital</span>
-      <h1>Syarat &amp; Ketentuan Pembukaan Akun, Penggunaan Layanan serta Kebijakan Privasi dan Keamanan Informasi</h1>
-      <div class="meta-grid">
-        <div>
-          <strong>Penyelenggara Sistem Elektronik</strong>
-          Hepeng History
-        </div>
-        <div>
-          <strong>Nomor Registrasi / Kode Dokumen</strong>
-          <code>LEG-TOS-PDP/HH/XI/2026-V2</code>
-        </div>
-        <div>
-          <strong>Tanggal Penetapan &amp; Berlaku Efektif</strong>
-          29 November 2026
-        </div>
-        <div>
-          <strong>Yurisdiksi &amp; Kepatuhan Hukum</strong>
-          Republik Indonesia (UU PDP, UU ITE &amp; PP PSTE)
-        </div>
-      </div>
-    </header>
+  <div class="kartu">
+    <p class="judul">PERJANJIAN PENGGUNAAN LAYANAN (TERMS OF SERVICE) DAN KEBIJAKAN PELINDUNGAN DATA PRIBADI</p>
+    <p class="judul">DITERBITKAN OLEH PENGELOLA SISTEM ELEKTRONIK: HEPENG HISTORY</p>
+    <p class="meta">Nomor Dokumen: HH/LEGAL/TOS-PDP/2026.11.29</p>
+    <p class="meta">Status Dokumen: Berlaku Mengikat Secara Hukum (Legally Binding Electronic Agreement)</p>
+    <p class="meta">Tanggal Efektif: 29 November 2026</p>
+    <p class="meta">Kepatuhan Hukum: Tunduk pada Hukum Negara Republik Indonesia (Mengacu pada UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi, UU No. 1 Tahun 2024 tentang Perubahan Kedua atas UU ITE, serta PP No. 71 Tahun 2019 tentang Penyelenggaraan Sistem dan Transaksi Elektronik)</p>
+    <p class="meta">Versi TOS-PRIVASI-2026-11-29-FULL</p>
 
-    <p>Syarat dan Ketentuan Pembukaan Akun, Penggunaan Layanan serta Kebijakan Privasi dan Keamanan Informasi ini (selanjutnya disebut sebagai <strong>“Perjanjian”</strong> atau <strong>“Ketentuan”</strong>) merupakan perjanjian elektronik yang sah, mengikat secara hukum, dan berlaku sebagai kontrak baku antara Anda sebagai pemohon pembukaan akun atau pengguna terdaftar (selanjutnya disebut <strong>“Pengguna”</strong> atau <strong>“Subjek Data”</strong>) dengan pengelola serta pengembang ekosistem layanan digital <strong>Hepeng History</strong> (selanjutnya disebut <strong>“Kami”</strong>, <strong>“Penyelenggara Sistem Elektronik”</strong>, atau <strong>“Pengendali Data”</strong>).</p>
+    <p>Dokumen ini merupakan perjanjian hukum yang sah dan mengikat antara Anda (“Pengguna” atau “Subjek Data”) dan pengelola serta pengembang layanan Hepeng History (“Kami”, “Penyelenggara Sistem Elektronik”, atau “Pengendali Data”). Dokumen ini mengatur ketentuan penggunaan seluruh ekosistem layanan Hepeng History—termasuk aplikasi web, dasbor analitik, bot integrasi pesan instan (seperti Telegram), API, serta fitur pemrosesan berbasis kecerdasan buatan (Artificial Intelligence / AI)—sekaligus menjelaskan tata kelola perlindungan data pribadi dan keamanan informasi Anda.</p>
+    <p>Dengan mendaftarkan akun, menghubungkan integrasi pihak ketiga, menekan tombol persetujuan, atau menggunakan Layanan, Anda menyatakan telah membaca dengan saksama, memahami, dan menyetujui secara sadar seluruh ketentuan dalam dokumen ini. Apabila Anda tidak menyetujui sebagian atau seluruh isi dokumen ini, harap segera menghentikan akses dan penggunaan Layanan.</p>
 
-    <p>Perjanjian ini mengatur secara menyeluruh dan terperinci segala aspek yang berkaitan dengan persyaratan pengajuan pembukaan akun, verifikasi identitas elektronik (<em>Electronic Know Your Customer</em> / e-KYC dasar), otorisasi kredensial, pengikatan perangkat (<em>device binding</em>), integrasi bot pesan instan (seperti Telegram), pengelolaan catatan keuangan pribadi, pemrosesan kecerdasan buatan (<em>Artificial Intelligence</em> / AI), pembekuan atau penutupan akun, hingga tata kelola keamanan informasi dan pelindungan data pribadi Anda pada seluruh aplikasi web, aplikasi seluler (<em>mobile web/app</em>), maupun antarmuka pemrograman aplikasi (API) Hepeng History.</p>
+    <h2>BAGIAN I: DASAR HUKUM DAN KEPATUHAN REGULASI</h2>
+    <p>Pengelolaan Layanan, pemrosesan data pribadi, serta penerapan standar keamanan informasi pada Hepeng History disusun dengan merujuk dan mematuhi ketentuan peraturan perundang-undangan yang berlaku di Negara Republik Indonesia, antara lain:</p>
+    <ul>
+      <li>Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP) beserta peraturan pelaksananya, khususnya terkait prinsip pemrosesan data pribadi, hak-hak Subjek Data, kewajiban Pengendali Data, serta pemberitahuan apabila terjadi kegagalan pelindungan data pribadi;</li>
+      <li>Undang-Undang Nomor 11 Tahun 2008 tentang Informasi dan Transaksi Elektronik (UU ITE) sebagaimana telah diubah dengan Undang-Undang Nomor 19 Tahun 2016 dan Undang-Undang Nomor 1 Tahun 2024;</li>
+      <li>Peraturan Pemerintah Nomor 71 Tahun 2019 tentang Penyelenggaraan Sistem dan Transaksi Elektronik (PP PSTE) terkait kewajiban keandalan sistem, rekam jejak audit elektronik (audit trail), dan perlindungan kerahasiaan data;</li>
+      <li>Peraturan Menteri Komunikasi dan Informatika Nomor 20 Tahun 2016 tentang Perlindungan Data Pribadi dalam Sistem Elektronik beserta ketentuan terkait tata kelola keamanan siber nasional.</li>
+    </ul>
 
-    <div class="catatan">
-      <strong>PERNYATAAN PERSETUJUAN ELEKTRONIK (ELECTRONIC CONSENT):</strong> Sebelum melanjutkan proses pendaftaran atau pembukaan akun pada aplikasi Hepeng History, Anda diwajibkan membaca, memahami, dan menelaah seluruh isi pasal demi pasal dalam Perjanjian ini dengan saksama. Dengan mencentang kotak persetujuan, menekan tombol <strong>“Daftar”</strong>, <strong>“Buka Akun”</strong>, atau <strong>“Saya Setuju”</strong>, Anda secara sadar, sukarela, dan tanpa paksaan dari pihak mana pun menyatakan tunduk serta terikat secara hukum pada seluruh ketentuan dalam dokumen ini sebagaimana dimaksud dalam Undang-Undang Informasi dan Transaksi Elektronik. Apabila Anda tidak menyetujui sebagian atau seluruh ketentuan ini, Anda wajib segera menghentikan proses pendaftaran dan tidak menggunakan Layanan.
-    </div>
+    <h2>BAGIAN II: SYARAT &amp; KETENTUAN PENGGUNAAN LAYANAN</h2>
 
-    <div class="bagian-title">Bagian I · Definisi, Dasar Hukum, dan Kepatuhan Regulasi</div>
+    <h3>Pasal 1. Pendaftaran, Kelayakan, dan Keamanan Akun</h3>
+    <p><strong>Kelayakan Hukum:</strong> Layanan ini hanya ditujukan bagi individu yang telah dewasa dan cakap secara hukum menurut hukum yang berlaku di Indonesia (berusia minimal 18 tahun atau telah menikah). Jika Anda mendaftar atas nama suatu entitas atau kelompok, Anda menjamin memiliki wewenang sah untuk mengikat entitas tersebut.</p>
+    <p><strong>Kewajiban Kebenaran Data:</strong> Anda wajib memberikan informasi identitas pendaftaran yang benar, akurat, jelas, dan terkini (seperti alamat email yang aktif dan valid). Penggunaan identitas palsu atau milik pihak lain tanpa izin dilarang keras.</p>
+    <p><strong>Kerahasiaan Kredensial &amp; Tautan Integrasi:</strong> Anda bertanggung jawab penuh menjaga kerahasiaan kata sandi (password), kode verifikasi sekali pakai (OTP), token sesi, serta tautan atau ID integrasi eksternal (seperti koneksi akun bot Telegram Anda ke akun Hepeng History).</p>
+    <p><strong>Tanggung Jawab Atas Aktivitas Akun:</strong> Setiap instruksi, pencatatan transaksi, perubahan pengaturan, ekspor data, maupun penghapusan yang dilakukan melalui kredensial atau akun terhubung Anda dianggap sebagai tindakan yang sah dari Anda sendiri.</p>
+    <p><strong>Kewajiban Pelaporan Insiden Akun:</strong> Anda wajib segera memberi tahu Kami apabila mengetahui atau mencurigai adanya akses tanpa izin, peretasan akun Telegram yang terhubung, atau kebocoran kredensial. Kami tidak bertanggung jawab atas kerugian maupun kebocoran data yang diakibatkan oleh kelalaian Anda dalam mengamankan perangkat pribadi, jaringan internet, atau kredensial akun Anda.</p>
 
-    <h2>Pasal 1. Definisi dan Interpretasi Istilah</h2>
-    <p>Kecuali secara tegas ditentukan lain dalam konteks kalimatnya, istilah-istilah yang diawali dengan huruf kapital dalam Perjanjian ini memiliki arti sebagai berikut:</p>
-    <ol>
-      <li><strong>Akun Hepeng History (“Akun”)</strong> adalah akun elektronik terdaftar dan terverifikasi yang diterbitkan oleh Kami atas nama Pengguna setelah memenuhi seluruh persyaratan pendaftaran, yang berfungsi sebagai identitas tunggal untuk mengakses, mencatat, mengelola, dan menyimpan data keuangan pribadi di dalam ekosistem Layanan.</li>
-      <li><strong>Aplikasi Mobile &amp; Web (“Layanan”)</strong> adalah seluruh perangkat lunak, aplikasi berbasis peramban seluler (<em>mobile web</em>), aplikasi web progresif (PWA), dasbor analitik, maupun kanal integrasi resmi yang dikelola dan dioperasikan oleh Hepeng History.</li>
-      <li><strong>Data Pribadi</strong> adalah setiap data tentang orang perseorangan yang teridentifikasi atau dapat diidentifikasi secara tersendiri atau dikombinasikan dengan informasi lainnya, baik secara langsung maupun tidak langsung melalui sistem elektronik atau nonsistem elektronik.</li>
-      <li><strong>Data Pribadi Bersifat Spesifik</strong> adalah data dan informasi keuangan pribadi, catatan utang-piutang, saldo dompet, serta data lainnya yang apabila terjadi kebocoran atau penyalahgunaan dapat menimbulkan dampak kerugian yang lebih besar bagi Subjek Data sesuai ketentuan peraturan perundang-undangan.</li>
-      <li><strong>Kredensial Keamanan</strong> adalah seperangkat elemen autentikasi rahasia yang melekat pada Pengguna dan/atau perangkat Pengguna, meliputi alamat surat elektronik (<em>email</em>) terdaftar, kata sandi (<em>password</em>), kode verifikasi sekali pakai (<em>One-Time Password</em> / OTP), token sesi (<em>session/JWT token</em>), serta kunci tautan integrasi Telegram.</li>
-      <li><strong>Perangkat Terdaftar (<em>Trusted Device</em>)</strong> adalah telepon pintar (<em>smartphone</em>), tablet, atau komputer pribadi yang digunakan oleh Pengguna untuk melakukan pendaftaran, masuk (<em>login</em>), dan mengotorisasi aktivitas pada Akun.</li>
-      <li><strong>Integrasi Bot Pihak Ketiga</strong> adalah fitur penghubung resmi antara Akun Hepeng History dengan layanan pesan instan eksternal (seperti Telegram Bot API) yang memungkinkan Pengguna mengirimkan catatan transaksi atau memindai struk melalui percakapan daring.</li>
-      <li><strong>Rekam Jejak Audit (<em>Audit Log</em>)</strong> adalah catatan kronologis sistem elektronik yang merekam setiap kejadian akses, perubahan data, upaya autentikasi, alamat IP, informasi perangkat, dan riwayat persetujuan hukum Pengguna.</li>
-    </ol>
+    <h3>Pasal 2. Kepemilikan Data Keuangan dan Verifikasi Input</h3>
+    <p><strong>Hak Kepemilikan Penuh oleh Pengguna:</strong> Seluruh catatan keuangan, pembukuan pribadi, dan metadata finansial yang Anda masukkan ke dalam Layanan—mencakup namun tidak terbatas pada daftar dompet/rekening, saldo, riwayat pemasukan dan pengeluaran, catatan utang dan piutang, alokasi anggaran (budget), target tabungan, kategori kustom, catatan teks, serta lampiran gambar struk—sepenuhnya merupakan hak milik Anda. Kami tidak mengklaim kepemilikan atas substansi catatan keuangan Anda.</p>
+    <p><strong>Keakuratan Data Input:</strong> Anda bertanggung jawab penuh memastikan kebenaran angka, mata uang, tanggal, dan keterangan pada setiap catatan yang Anda simpan.</p>
+    <p><strong>Ketentuan Fitur Pemindaian Otomatis (OCR &amp; AI Parser):</strong></p>
+    <ul>
+      <li>Hepeng History menyediakan fitur ekstraksi otomatis dari gambar struk belanja, tangkapan layar mutasi bank/e-wallet, maupun pesan teks bebas menggunakan teknologi Optical Character Recognition (OCR) dan model AI.</li>
+      <li>Fitur ini semata-mata berfungsi sebagai alat bantu percepatan pencatatan. Anda wajib memeriksa, mencocokkan, dan memverifikasi ulang seluruh hasil pembacaan (nominal, deskripsi, tanggal, dan dompet sumber) sebelum mengonfirmasi penyimpanan.</li>
+      <li>Kami tidak menjamin akurasi mutlak (100%) atas hasil pembacaan gambar yang buram, terlipat, memiliki pencahayaan rendah, terpotong, atau menggunakan format non-standar.</li>
+    </ul>
+    <p><strong>Sangkalan (Disclaimer) Atas Analisa &amp; Saran AI:</strong></p>
+    <ul>
+      <li>Seluruh ringkasan arus kas, rasio pengeluaran, prediksi anggaran, maupun saran finansial yang dihasilkan oleh fitur analitik otomatis atau asisten AI bersifat informasi umum dan edukatif.</li>
+      <li>Informasi tersebut BUKAN merupakan nasihat keuangan profesional (certified financial planner), rekomendasi investasi, nasihat hukum, maupun konsultasi perpajakan. Segala keputusan finansial yang Anda ambil tetap menjadi tanggung jawab pribadi Anda sepenuhnya.</li>
+    </ul>
 
-    <h2>Pasal 2. Dasar Hukum Penyelenggaraan Sistem &amp; Pelindungan Data</h2>
-    <p>Penyusunan Perjanjian ini, prosedur pembukaan dan pengelolaan Akun, pemrosesan Data Pribadi, serta penerapan standar keamanan sistem informasi pada Hepeng History berlandaskan dan mematuhi peraturan perundang-undangan yang berlaku di Negara Republik Indonesia, antara lain:</p>
-    <ol>
-      <li><strong>Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP)</strong> beserta peraturan pelaksananya, khususnya mengenai asas pelindungan data pribadi, dasar pemrosesan yang sah, hak-hak Subjek Data, kewajiban Pengendali Data, pengendalian akses, serta kewajiban pemberitahuan kegagalan pelindungan data pribadi;</li>
-      <li><strong>Undang-Undang Nomor 11 Tahun 2008 tentang Informasi dan Transaksi Elektronik (UU ITE)</strong> sebagaimana telah diubah dengan <strong>Undang-Undang Nomor 19 Tahun 2016</strong> dan <strong>Undang-Undang Nomor 1 Tahun 2024</strong>, khususnya terkait keabsahan kontrak elektronik, tanda tangan/persetujuan elektronik, dan penyelenggaraan sistem elektronik yang andal dan aman;</li>
-      <li><strong>Peraturan Pemerintah Nomor 71 Tahun 2019 tentang Penyelenggaraan Sistem dan Transaksi Elektronik (PP PSTE)</strong> terkait tata kelola penyelenggara sistem elektronik, penyimpanan rekam jejak audit (<em>audit trail</em>), dan perlindungan kerahasiaan data;</li>
-      <li><strong>Peraturan Menteri Komunikasi dan Informatika Nomor 20 Tahun 2016 tentang Perlindungan Data Pribadi dalam Sistem Elektronik</strong> beserta standar praktik terbaik keamanan siber dan perlindungan konsumen layanan digital di Indonesia.</li>
-    </ol>
+    <h3>Pasal 3. Penggunaan yang Dilarang (Acceptable Use Policy)</h3>
+    <p>Pengguna dilarang keras memanfaatkan Hepeng History untuk:</p>
+    <ul>
+      <li>Mencatat, mengelola, atau memfasilitasi aktivitas yang melanggar hukum di Indonesia, termasuk tindak pidana pencucian uang (TPPU), pendanaan terorisme, penipuan, perjudian daring (online gambling), atau transaksi ilegal lainnya;</li>
+      <li>Mengunggah berkas yang mengandung virus, malware, ransomware, skrip berbahaya, atau muatan eksploitasi sistem (injection/XSS);</li>
+      <li>Melakukan pemindaian kerentanan tanpa izin, brute-force attack, denial-of-service (DoS/DDoS), scraping otomatis, atau mengirim permintaan API/bot secara berlebihan (spamming) yang mengganggu stabilitas server;</li>
+      <li>Melakukan rekayasa balik (reverse engineering), dekompilasi, atau menyalin kode sumber, arsitektur sistem, dan antarmuka Layanan tanpa persetujuan tertulis dari Kami;</li>
+      <li>Menjual kembali akses akun, menyewakan layanan, atau menggunakan akun pribadi untuk kepentingan biro jasa komersial pihak ketiga tanpa perjanjian tertulis.</li>
+    </ul>
+    <p>Kami berhak melakukan pembatasan akses, penangguhan sementara (suspend), hingga pemutusan akun secara permanen tanpa pemberitahuan sebelumnya apabila terdeteksi pelanggaran terhadap ketentuan ini.</p>
 
-    <div class="bagian-title">Bagian II · Ketentuan Pembukaan Akun, Verifikasi, dan Keamanan Akses</div>
+    <h2>BAGIAN III: KEBIJAKAN PRIVASI (SESUAI UU NO. 27 TAHUN 2022 TENTANG UU PDP)</h2>
 
-    <h2>Pasal 3. Syarat Kelayakan dan Ketentuan Pembukaan Akun</h2>
-    <p>Sebagaimana standar tata kelola pembukaan akun pada layanan keuangan digital modern, setiap calon Pengguna yang mengajukan permohonan pembukaan Akun wajib memenuhi syarat dan ketentuan berikut:</p>
-    <ol>
-      <li><strong>Kecakapan Hukum &amp; Batas Usia Minimal:</strong>
-        <ol>
-          <li>Pemohon pembukaan Akun wajib merupakan subjek hukum orang perseorangan yang telah berusia sekurang-kurangnya <strong>18 (delapan belas) tahun</strong> atau telah menikah, serta cakap melakukan perbuatan hukum berdasarkan hukum Negara Republik Indonesia.</li>
-          <li>Apabila pemohon berusia di bawah 18 tahun dan belum menikah, pembukaan dan penggunaan Akun hanya dapat dilakukan dengan sepengetahuan, persetujuan eksplisit, dan pengawasan penuh dari orang tua atau wali yang sah secara hukum.</li>
-        </ol>
-      </li>
-      <li><strong>Prinsip Satu Identitas Satu Akun (<em>Single Account Policy</em>):</strong>
-        <ol>
-          <li>Setiap Pengguna hanya diperkenankan memiliki dan mengelola <strong>1 (satu) Akun utama</strong> yang terikat pada 1 (satu) alamat surat elektronik (<em>email</em>) aktif yang sah dan berada di bawah penguasaan penuh Pengguna sendiri.</li>
-          <li>Pengguna dilarang mendaftarkan banyak akun secara otomatis (<em>bulk registration</em>), menggunakan alamat email sementara (<em>disposable/burner email</em>), atau mendaftarkan akun menggunakan identitas orang lain.</li>
-        </ol>
-      </li>
-      <li><strong>Kewajiban Kebenaran dan Keakuratan Data Pendaftaran:</strong>
-        <ol>
-          <li>Pada saat mengisi formulir pembukaan Akun di aplikasi, Pengguna wajib memberikan informasi yang benar, lengkap, akurat, terkini, dan tidak menyesatkan.</li>
-          <li>Pengguna wajib segera memperbarui data profil di dalam aplikasi apabila terjadi perubahan pada informasi kontak yang terdaftar agar komunikasi keamanan dan pemberitahuan sistem tetap dapat diterima dengan baik.</li>
-        </ol>
-      </li>
-      <li><strong>Kewenangan Penolakan Permohonan Akun:</strong> Kami berhak sepenuhnya untuk menolak permohonan pembukaan Akun, menunda aktivasi, atau meminta verifikasi tambahan apabila ditemukan indikasi ketidakwajaran data, penggunaan alamat IP yang masuk dalam daftar hitam ancaman siber (<em>threat blacklist</em>), atau pelanggaran terhadap ketentuan dalam Perjanjian ini.</li>
-    </ol>
+    <h3>Pasal 4. Jenis Data Pribadi yang Dikumpulkan dan Diproses</h3>
+    <p>Dalam rangka menyelenggarakan Layanan secara aman dan fungsional, Kami mengumpulkan dan memproses kategori data berikut berdasarkan prinsip pembatasan pengumpulan data (data minimization):</p>
+    <p><strong>Data Pribadi Bersifat Umum (Identitas &amp; Akun):</strong></p>
+    <ul>
+      <li>Nama tampilan atau nama profil;</li>
+      <li>Alamat surat elektronik (email);</li>
+      <li>Pengenal unik (User ID internal) dan pengenal platform terhubung (seperti Telegram Chat ID / Telegram User ID apabila Anda mengaktifkan bot Telegram);</li>
+      <li>Kata sandi dalam bentuk tersandi satu arah (cryptographic hash).</li>
+    </ul>
+    <p><strong>Data Pribadi Bersifat Spesifik (Data Keuangan Pribadi):</strong></p>
+    <ul>
+      <li>Catatan transaksi pemasukan, pengeluaran, transfer antar-dompet, saldo akun/dompet, catatan utang-piutang, serta rincian anggaran yang Anda buat secara sukarela di dalam sistem;</li>
+      <li>Gambar struk belanja atau bukti transaksi yang Anda unggah untuk diproses menjadi catatan keuangan. (Catatan: Sesuai UU PDP, data keuangan pribadi dikategorikan sebagai Data Pribadi yang bersifat spesifik dan mendapatkan perlindungan tingkat tinggi).</li>
+    </ul>
+    <p><strong>Data Teknis, Log Aktivitas, dan Telemetri Keamanan:</strong></p>
+    <ul>
+      <li>Alamat IP (Internet Protocol) lengkap pada saat permintaan dikirimkan ke server;</li>
+      <li>Informasi perangkat, sistem operasi, dan peramban (user-agent string);</li>
+      <li>Waktu kejadian (timestamp), jenis aksi yang dijalankan (seperti masuk akun, gagal masuk, pembuatan/perubahan/penghapusan data, ekspor laporan, dan persetujuan dokumen), serta status eksekusi aksi (berhasil atau gagal);</li>
+      <li>Catatan riwayat persetujuan (consent log) terhadap Syarat &amp; Ketentuan dan Kebijakan Privasi, beserta nomor versi dokumen yang Anda setujui.</li>
+    </ul>
 
-    <h2>Pasal 4. Proses Verifikasi Elektronik, Aktivasi, dan Pengikatan Perangkat</h2>
-    <ol>
-      <li><strong>Verifikasi Alamat Email &amp; Kode OTP:</strong>
-        <ol>
-          <li>Pembukaan Akun baru tidak akan aktif sepenuhnya sebelum Pengguna menyelesaikan tahapan verifikasi kepemilikan alamat email melalui tautan konfirmasi resmi atau kode verifikasi sekali pakai (<em>One-Time Password</em> / OTP) yang dikirimkan ke alamat email terdaftar.</li>
-          <li>Kode OTP memiliki batas waktu kedaluwarsa yang singkat dan bersifat sangat rahasia. Pengguna dilarang keras membagikan kode OTP kepada siapa pun, termasuk pihak yang mengaku sebagai tim dukungan atau pengelola Hepeng History.</li>
-        </ol>
-      </li>
-      <li><strong>Standar Keamanan Kata Sandi (<em>Password Policy</em>):</strong>
-        <ol>
-          <li>Untuk melindungi Akun layaknya standar aplikasi finansial seluler, Pengguna diwajibkan membuat kata sandi yang kuat (minimal kombinasi huruf kapital, huruf kecil, angka, dan karakter khusus) serta tidak menggunakan kata sandi yang sama dengan layanan perbankan, email utama, atau media sosial milik Pengguna.</li>
-          <li>Kami berhak menolak pembuatan kata sandi yang terdeteksi terlalu lemah atau masuk dalam daftar kata sandi yang umum diretas.</li>
-        </ol>
-      </li>
-      <li><strong>Pengelolaan Sesi &amp; Perangkat Seluler (<em>Mobile Session &amp; Device Management</em>):</strong>
-        <ol>
-          <li>Setiap sesi masuk (<em>login</em>) pada aplikasi seluler maupun peramban dikelola menggunakan token autentikasi terenkripsi dengan masa berlaku terbatas.</li>
-          <li>Untuk melindungi keamanan data finansial ketika perangkat seluler tidak digunakan, sistem dapat menerapkan penghentian sesi otomatis (<em>auto-logout / session timeout</em>) apabila tidak terdeteksi aktivitas dalam jangka waktu tertentu.</li>
-          <li>Apabila terdeteksi upaya masuk dari perangkat baru, lokasi geografis tidak wajar, atau perubahan alamat IP yang mencurigakan, sistem berhak memberlakukan verifikasi ulang atau mengirimkan peringatan keamanan ke email Pengguna.</li>
-        </ol>
-      </li>
-      <li><strong>Pengikatan Integrasi Bot Telegram (<em>Account Binding</em>):</strong>
-        <ol>
-          <li>Pengguna dapat menghubungkan Akun Hepeng History dengan akun Telegram pribadi melalui mekanisme token penyambung (<em>pairing code/link</em>) yang dihasilkan dari dalam aplikasi.</li>
-          <li>Setelah terhubung, setiap perintah pencatatan atau gambar struk yang dikirimkan dari ID Telegram tersebut dianggap sebagai instruksi sah yang langsung diproses ke dalam pembukuan Akun Pengguna.</li>
-          <li>Pengguna wajib segera memutuskan tautan (<em>unbind/revoke</em>) integrasi Telegram melalui menu pengaturan aplikasi apabila ponsel hilang, akun Telegram diretas, atau nomor seluler yang terhubung pada Telegram tidak lagi digunakan.</li>
-        </ol>
-      </li>
-    </ol>
-
-    <h2>Pasal 5. Kerahasiaan Kredensial dan Tanggung Jawab Keamanan Pengguna</h2>
-    <ol>
-      <li><strong>Kewajiban Menjaga Kerahasiaan:</strong> Pengguna bertanggung jawab penuh atas keamanan perangkat seluler, sistem operasi, jaringan internet (termasuk menghindari penggunaan Wi-Fi publik tanpa pengamanan saat mengakses data sensitif), serta seluruh Kredensial Keamanan miliknya.</li>
-      <li><strong>Keabsahan Instruksi Elektronik:</strong> Segala aktivitas, pencatatan transaksi, perubahan saldo, penghapusan data, maupun ekspor laporan yang dilakukan setelah proses autentikasi berhasil dianggap sah, mengikat, dan dilakukan langsung oleh Pengguna yang berhak.</li>
-      <li><strong>Prosedur Pelaporan Kehilangan Perangkat atau Akses Tidak Sah:</strong>
-        <ol>
-          <li>Apabila Pengguna kehilangan perangkat seluler tempat Akun dalam keadaan masuk (<em>logged in</em>), atau mencurigai adanya akses tanpa izin oleh pihak ketiga, Pengguna wajib segera melakukan penggantian kata sandi melalui perangkat lain dan mencabut seluruh sesi aktif maupun integrasi Telegram.</li>
-          <li>Pengguna juga wajib segera melaporkan insiden tersebut kepada Kami melalui kanal kontak resmi agar Kami dapat membantu melakukan pengamanan atau pembekuan sementara terhadap Akun.</li>
-          <li>Kami dibebaskan dari segala tuntutan dan tanggung jawab atas kerugian maupun kebocoran data yang timbul sebelum diterimanya laporan resmi dari Pengguna atau yang disebabkan oleh kelalaian Pengguna menjaga kerahasiaan perangkat dan kredensialnya.</li>
-        </ol>
-      </li>
-    </ol>
-
-    <h2>Pasal 6. Pembekuan Sementara (<em>Suspend</em>), Pemblokiran, dan Penutupan Akun</h2>
-    <p>Guna menjaga integritas ekosistem Layanan dan melindungi keamanan data seluruh Pengguna, Kami berhak melakukan tindakan pembekuan sementara (<em>temporary suspension</em>), pembatasan fitur, hingga penutupan Akun secara permanen apabila terjadi salah satu atau lebih kondisi berikut:</p>
-    <ol>
-      <li><strong>Indikasi Ancaman Keamanan Siber:</strong> Terdeteksi upaya peretasan, serangan otomatis (<em>brute-force</em>), penyalahgunaan API, atau aktivitas anomali berisiko tinggi pada Akun yang memerlukan isolasi segera;</li>
-      <li><strong>Pelanggaran Ketentuan Penggunaan:</strong> Pengguna terbukti melanggar larangan penggunaan sebagaimana diatur dalam Pasal 8 Perjanjian ini atau memalsukan identitas pendaftaran;</li>
-      <li><strong>Akun Tidak Aktif (<em>Dormant Account</em>):</strong> Akun tidak pernah diakses atau tidak memiliki aktivitas masuk sama sekali selama lebih dari <strong>24 (dua puluh empat) bulan</strong> berturut-turut, yang mana sebelum penutupan karena ketidakaktifan Kami akan mengirimkan pemberitahuan peringatan terlebih dahulu ke alamat email terdaftar;</li>
-      <li><strong>Perintah Otoritas yang Berwenang:</strong> Terdapat perintah resmi dari pengadilan, aparat penegak hukum, atau instansi pemerintah yang berwenang berdasarkan peraturan perundang-undangan;</li>
-      <li><strong>Permintaan Penutupan Mandiri oleh Pengguna:</strong> Pengguna mengajukan permohonan penutupan dan penghapusan Akun secara sukarela sesuai prosedur pada Pasal 17 Perjanjian ini.</li>
-    </ol>
-
-    <div class="bagian-title">Bagian III · Tata Kelola Data Keuangan, Fitur AI, dan Batasan Penggunaan</div>
-
-    <h2>Pasal 7. Kepemilikan Data Keuangan dan Kewajiban Verifikasi Input</h2>
-    <ol>
-      <li><strong>Hak Kepemilikan Mutlak Pengguna:</strong> Seluruh catatan keuangan, pembukuan pribadi, dan metadata finansial yang Anda masukkan ke dalam Layanan—mencakup namun tidak terbatas pada daftar dompet/rekening, saldo awal dan berjalan, riwayat pemasukan dan pengeluaran, catatan utang dan piutang, alokasi anggaran (<em>budget</em>), target tabungan, kategori kustom, catatan teks, serta lampiran gambar struk—<strong>sepenuhnya merupakan hak milik Anda</strong>. Kami bertindak semata-mata sebagai penyedia sarana pencatatan dan penyimpanan elektronik.</li>
-      <li><strong>Sifat Pencatatan (<em>Non-Custodial &amp; Non-Banking Disclaimer</em>):</strong>
-        <ol>
-          <li>Pengguna memahami sepenuhnya bahwa <strong>Hepeng History adalah aplikasi pencatatan, penganggaran, dan analitik keuangan pribadi, BUKAN merupakan bank, lembaga jasa keuangan penyimpan dana, penyelenggara dompet elektronik (<em>e-wallet</em>), maupun penyelenggara transfer dana</strong>.</li>
-          <li>Angka saldo yang tampil di dalam aplikasi merupakan representasi pencatatan administratif berdasarkan data yang Anda masukkan, dan tidak mewakili penyimpanan uang riil di bawah penguasaan Kami.</li>
-        </ol>
-      </li>
-      <li><strong>Ketentuan Fitur Pemindaian Otomatis (OCR &amp; AI Parser):</strong>
-        <ol>
-          <li>Hepeng History menyediakan fitur ekstraksi otomatis dari gambar struk belanja, tangkapan layar mutasi bank/e-wallet, maupun pesan teks bebas menggunakan teknologi <em>Optical Character Recognition</em> (OCR) dan model AI.</li>
-          <li>Fitur ini semata-mata berfungsi sebagai alat bantu percepatan pencatatan. <strong>Anda wajib memeriksa, mencocokkan, dan memverifikasi ulang seluruh hasil pembacaan (nominal, mata uang, deskripsi, tanggal, dan dompet sumber) sebelum mengonfirmasi penyimpanan ke buku kas Anda.</strong></li>
-          <li>Kami tidak menjamin akurasi mutlak (100%) atas hasil pembacaan gambar yang buram, terlipat, memiliki pencahayaan rendah, terpotong, atau menggunakan format non-standar.</li>
-        </ol>
-      </li>
-      <li><strong>Sangkalan (<em>Disclaimer</em>) Atas Analisa &amp; Saran AI:</strong> Seluruh ringkasan arus kas, rasio pengeluaran, prediksi anggaran, maupun saran finansial yang dihasilkan oleh fitur analitik otomatis atau asisten AI bersifat informasi umum dan edukatif. <strong>Informasi tersebut BUKAN merupakan nasihat keuangan profesional (<em>certified financial planner</em>), rekomendasi investasi, nasihat hukum, maupun konsultasi perpajakan.</strong> Segala keputusan finansial yang Anda ambil tetap menjadi tanggung jawab pribadi Anda sepenuhnya.</li>
-    </ol>
-
-    <h2>Pasal 8. Penggunaan yang Dilarang (<em>Acceptable Use Policy</em>)</h2>
-    <p>Pengguna dilarang keras memanfaatkan Akun dan Layanan Hepeng History untuk:</p>
-    <ol>
-      <li>Mencatat, mengelola, menyamarkan, atau memfasilitasi aktivitas yang melanggar hukum di Indonesia, termasuk tindak pidana pencucian uang (TPPU), pendanaan terorisme, penipuan daring, perjudian daring (<em>online gambling</em>), pinjaman ilegal, atau transaksi terlarang lainnya;</li>
-      <li>Mengunggah berkas gambar atau dokumen yang mengandung virus, <em>malware</em>, <em>ransomware</em>, skrip berbahaya, konten pornografi, ujaran kebencian, atau muatan eksploitasi sistem (<em>injection/XSS</em>);</li>
-      <li>Melakukan pemindaian kerentanan tanpa izin (<em>unauthorized penetration testing</em>), <em>brute-force attack</em>, <em>denial-of-service</em> (DoS/DDoS), <em>scraping</em> otomatis, atau mengirim permintaan API/bot secara berlebihan (<em>spamming</em>) yang mengganggu stabilitas server;</li>
-      <li>Melakukan rekayasa balik (<em>reverse engineering</em>), dekompilasi, atau menyalin kode sumber, struktur basis data, dan antarmuka Layanan tanpa persetujuan tertulis dari Kami;</li>
-      <li>Menjual kembali akses Akun, menyewakan layanan, atau menggunakan Akun pribadi untuk kepentingan biro jasa pembukuan komersial pihak ketiga tanpa perjanjian tertulis dengan Kami.</li>
-    </ol>
-
-    <div class="bagian-title">Bagian IV · Kebijakan Privasi (Sesuai UU No. 27 Tahun 2022 tentang UU PDP)</div>
-
-    <h2>Pasal 9. Jenis Data Pribadi yang Dikumpulkan dan Diproses</h2>
-    <p>Dalam rangka menyelenggarakan Layanan secara aman dan fungsional, Kami mengumpulkan dan memproses kategori data berikut berdasarkan prinsip pembatasan pengumpulan data (<em>data minimization</em>):</p>
-    <ol>
-      <li><strong>Data Pribadi Bersifat Umum (Identitas &amp; Profil Akun):</strong>
-        <ul>
-          <li>Nama tampilan atau nama profil Pengguna;</li>
-          <li>Alamat surat elektronik (<em>email</em>) yang digunakan untuk pendaftaran dan verifikasi OTP;</li>
-          <li>Pengenal unik (<em>User ID</em> internal) dan pengenal platform terhubung (seperti <em>Telegram Chat ID</em> / <em>Telegram User ID</em> apabila Anda mengaktifkan bot Telegram);</li>
-          <li>Kata sandi dalam bentuk tersandi satu arah (<em>cryptographic hash</em>).</li>
-        </ul>
-      </li>
-      <li><strong>Data Pribadi Bersifat Spesifik (Data Keuangan Pribadi):</strong>
-        <ul>
-          <li>Catatan transaksi pemasukan, pengeluaran, transfer antar-dompet, saldo akun/dompet, catatan utang-piutang, serta rincian anggaran yang Anda buat secara sukarela di dalam sistem;</li>
-          <li>Gambar struk belanja atau tangkapan layar bukti transaksi yang Anda unggah untuk diproses menjadi catatan keuangan. <em>(Sesuai UU PDP, data keuangan pribadi dikategorikan sebagai Data Pribadi yang bersifat spesifik dan mendapatkan perlindungan tingkat tinggi).</em></li>
-        </ul>
-      </li>
-      <li><strong>Data Teknis, Log Aktivitas, dan Telemetri Keamanan:</strong>
-        <ul>
-          <li>Alamat IP (<em>Internet Protocol</em>) lengkap pada saat permintaan dikirimkan ke server;</li>
-          <li>Informasi perangkat seluler/komputer, sistem operasi, dan peramban (<em>user-agent string</em>);</li>
-          <li>Waktu kejadian (<em>timestamp</em>), jenis aksi yang dijalankan (seperti pembukaan akun, verifikasi OTP, masuk akun, gagal masuk, pembuatan/perubahan/penghapusan data, ekspor laporan, dan persetujuan dokumen), serta status eksekusi aksi (berhasil atau gagal);</li>
-          <li>Catatan riwayat persetujuan (<em>consent log</em>) terhadap Syarat &amp; Ketentuan dan Kebijakan Privasi, beserta nomor versi dokumen yang Anda setujui.</li>
-        </ul>
-      </li>
-    </ol>
-
-    <h2>Pasal 10. Dasar Pemrosesan Data Pribadi</h2>
+    <h3>Pasal 5. Dasar Pemrosesan Data Pribadi</h3>
     <p>Sesuai ketentuan Pasal 20 UU PDP, Kami memproses Data Pribadi Anda berdasarkan dasar pemrosesan yang sah, meliputi:</p>
-    <ol>
-      <li><strong>Persetujuan Eksplisit Subjek Data:</strong> Persetujuan sadar yang Anda berikan saat mengajukan pembukaan Akun, menyetujui pembaruan dokumen kebijakan, atau menghubungkan integrasi bot Telegram dan fitur pemindaian AI;</li>
+    <ul>
+      <li><strong>Persetujuan Eksplisit Subjek Data:</strong> Persetujuan sadar yang Anda berikan saat mendaftar akun, menyetujui pembaruan dokumen kebijakan, atau menghubungkan integrasi bot Telegram dan fitur pemindaian AI;</li>
       <li><strong>Pemenuhan Kewajiban Perjanjian:</strong> Pemrosesan data diperlukan untuk menyediakan fungsi inti aplikasi pencatatan keuangan, sinkronisasi dompet, kalkulasi anggaran, dan pembuatan laporan yang Anda minta sebagai pengguna Layanan;</li>
-      <li><strong>Kepentingan yang Sah (<em>Legitimate Interest</em>) &amp; Keamanan Sistem:</strong> Pencatatan log aktivitas dan alamat IP diperlukan untuk mendeteksi serangan siber, mencegah pembukaan akun palsu atau penyalahgunaan akun, menjaga keandalan infrastruktur, serta memastikan integritas sistem;</li>
+      <li><strong>Kepentingan yang Sah (Legitimate Interest) &amp; Keamanan Sistem:</strong> Pencatatan log aktivitas dan alamat IP diperlukan untuk mendeteksi serangan siber, mencegah penyalahgunaan akun, menjaga keandalan infrastruktur, serta memastikan integritas sistem;</li>
       <li><strong>Pemenuhan Kewajiban Hukum:</strong> Pengungkapan atau penyimpanan data teknis tertentu apabila diwajibkan secara sah oleh perintah pengadilan, aparat penegak hukum, atau otoritas pengawas yang berwenang sesuai peraturan perundang-undangan.</li>
-    </ol>
+    </ul>
 
-    <h2>Pasal 11. Tujuan Pemrosesan dan Larangan Komersialisasi Data</h2>
-    <p>Data Pribadi dan catatan keuangan Anda <strong>hanya</strong> digunakan untuk:</p>
-    <ol>
-      <li>Memverifikasi kelayakan pembukaan Akun, mengautentikasi identitas Anda, dan mengamankan sesi akses perangkat;</li>
+    <h3>Pasal 6. Tujuan Pemrosesan dan Larangan Komersialisasi Data</h3>
+    <p>Data Pribadi dan catatan keuangan Anda hanya digunakan untuk:</p>
+    <ul>
+      <li>Mengautentikasi identitas Anda dan mengamankan sesi akses akun;</li>
       <li>Menyimpan, mengolah, mengelompokkan, dan menampilkan riwayat keuangan serta grafik analitik pribadi Anda;</li>
       <li>Menjalankan pemrosesan ekstraksi teks struk/mutasi melalui layanan pemroses AI sesuai permintaan Anda;</li>
-      <li>Mengirimkan kode OTP, notifikasi sistem, ringkasan laporan terjadwal, atau peringatan keamanan Akun;</li>
-      <li>Melakukan audit keamanan internal, pemecahan masalah teknis (<em>troubleshooting</em>), dan pencegahan penipuan.</li>
-    </ol>
-    <div class="catatan">
-      <strong>KOMITMEN ANTI-MONETISASI DATA:</strong> Kami <strong>TIDAK PERNAH</strong> menjual, menyewakan, memperdagangkan, atau membagikan data keuangan, daftar kontak, maupun log aktivitas Anda kepada pengiklan, broker data, lembaga pemeringkat kredit, perusahaan pinjaman daring, atau pihak ketiga mana pun untuk tujuan pemasaran maupun periklanan (<em>targeted advertising</em>).
-    </div>
+      <li>Mengirimkan notifikasi sistem, ringkasan laporan terjadwal, atau peringatan keamanan akun;</li>
+      <li>Melakukan audit keamanan internal, pemecahan masalah teknis (troubleshooting), dan pencegahan penipuan.</li>
+    </ul>
+    <p><strong>Komitmen Anti-Monetisasi Data:</strong> Kami TIDAK PERNAH menjual, menyewakan, memperdagangkan, atau membagikan data keuangan maupun log aktivitas Anda kepada pengiklan, broker data, lembaga pemeringkat kredit, atau pihak ketiga mana pun untuk tujuan pemasaran maupun periklanan (targeted advertising).</p>
 
-    <h2>Pasal 12. Pemrosesan oleh Pihak Ketiga (<em>Sub-Processor</em>) dan Transfer Data</h2>
-    <p>Untuk menjalankan infrastruktur teknologi modern, Hepeng History menggunakan penyedia layanan komputasi awan (<em>cloud infrastructure</em>), basis data terkelola, layanan pengiriman email transaksional, layanan perpesanan (Telegram API), serta penyedia antarmuka pemrograman kecerdasan buatan (<em>AI API Provider</em>) untuk fitur OCR/analitik.</p>
-    <ol>
-      <li>Seluruh penyedia infrastruktur dan <em>sub-processor</em> yang Kami gunakan dipilih berdasarkan standar keamanan industri dan terikat kewajiban kerahasiaan data.</li>
-      <li>Saat Anda menggunakan fitur pemindaian struk atau analisa AI, potongan teks atau gambar terkait dikirimkan melalui saluran terenkripsi ke penyedia model AI semata-mata untuk menghasilkan respons ekstraksi data Anda dan tidak digunakan untuk melatih model AI publik secara bebas tanpa perlindungan privasi sesuai perjanjian layanan API terkait.</li>
-      <li>Apabila server infrastruktur atau <em>sub-processor</em> berada di luar wilayah hukum Republik Indonesia, transfer data lintas batas dilakukan dengan memastikan adanya standar pelindungan data yang setara atau lebih tinggi sebagaimana dipersyaratkan oleh Pasal 56 UU PDP.</li>
-    </ol>
+    <h3>Pasal 7. Pemrosesan oleh Pihak Ketiga (Sub-Processor) dan Transfer Data</h3>
+    <p>Untuk menjalankan infrastruktur teknologi modern, Hepeng History menggunakan penyedia layanan komputasi awan (cloud infrastructure), basis data terkelola, layanan perpesanan (Telegram API), serta penyedia antarmuka pemrograman kecerdasan buatan (AI API Provider) untuk fitur OCR/analitik.</p>
+    <p>Seluruh penyedia infrastruktur dan sub-processor yang Kami gunakan dipilih berdasarkan standar keamanan industri dan terikat kewajiban kerahasiaan data.</p>
+    <p>Saat Anda menggunakan fitur pemindaian struk atau analisa AI, potongan teks atau gambar terkait dikirimkan melalui saluran terenkripsi ke penyedia model AI semata-mata untuk menghasilkan respons ekstraksi data Anda dan tidak digunakan untuk melatih model AI publik secara bebas tanpa perlindungan privasi sesuai perjanjian layanan API terkait.</p>
+    <p>Apabila server infrastruktur atau sub-processor berada di luar wilayah hukum Republik Indonesia, transfer data lintas batas dilakukan dengan memastikan adanya standar pelindungan data yang setara atau lebih tinggi sebagaimana dipersyaratkan oleh Pasal 56 UU PDP.</p>
 
-    <h2>Pasal 13. Hak-Hak Anda sebagai Subjek Data (Sesuai UU PDP)</h2>
+    <h3>Pasal 8. Hak-Hak Anda sebagai Subjek Data (Sesuai UU PDP)</h3>
     <p>Berdasarkan Undang-Undang Pelindungan Data Pribadi, Anda memiliki hak-hak penuh atas data Anda, meliputi:</p>
-    <ol>
+    <ul>
       <li><strong>Hak atas Informasi &amp; Kejelasan:</strong> Memperoleh kejelasan mengenai identitas pengelola, dasar kepentingan hukum, tujuan permintaan dan penggunaan data, serta akuntabilitas Kami;</li>
       <li><strong>Hak Akses &amp; Salinan Data:</strong> Mengakses, melihat, dan mengunduh/mengekspor seluruh riwayat catatan keuangan Anda dalam format yang dapat dibaca (seperti CSV/Excel/JSON) kapan saja melalui fitur ekspor yang tersedia;</li>
-      <li><strong>Hak Perbaikan (<em>Rectification</em>):</strong> Memperbarui, melengkapi, atau memperbaiki kesalahan pada profil maupun catatan transaksi Anda secara mandiri di dalam aplikasi;</li>
-      <li><strong>Hak Penghapusan (<em>Right to Erasure</em>):</strong> Mengakhiri pemrosesan, menghapus catatan tertentu, atau menghapus seluruh Akun dan data keuangan Anda dari sistem Kami;</li>
-      <li><strong>Hak Penarikan Persetujuan:</strong> Menarik kembali persetujuan pemrosesan data dengan cara memutuskan integrasi bot pihak ketiga atau mengajukan penutupan dan penghapusan Akun;</li>
+      <li><strong>Hak Perbaikan (Rectification):</strong> Memperbarui, melengkapi, atau memperbaiki kesalahan pada profil maupun catatan transaksi Anda secara mandiri di dalam aplikasi;</li>
+      <li><strong>Hak Penghapusan (Right to Erasure):</strong> Mengakhiri pemrosesan, menghapus catatan tertentu, atau menghapus seluruh akun dan data keuangan Anda dari sistem Kami;</li>
+      <li><strong>Hak Penarikan Persetujuan:</strong> Menarik kembali persetujuan pemrosesan data dengan cara memutuskan integrasi bot pihak ketiga atau mengajukan penghapusan akun;</li>
       <li><strong>Hak Mengajukan Keberatan &amp; Pembatasan Pemrosesan:</strong> Mengajukan keberatan atas pemrosesan tertentu atau meminta pembatasan pemrosesan apabila terjadi sengketa keakuratan data sesuai ketentuan UU PDP.</li>
-    </ol>
+    </ul>
 
-    <div class="bagian-title">Bagian V · Standar Keamanan Informasi dan Tata Kelola Log</div>
+    <h2>BAGIAN IV: STANDAR KEAMANAN INFORMASI DAN TATA KELOLA LOG</h2>
 
-    <h2>Pasal 14. Perlindungan Teknis dan Keamanan Data</h2>
+    <h3>Pasal 9. Perlindungan Teknis dan Keamanan Data</h3>
     <p>Kami menerapkan langkah-langkah perlindungan teknis, fisik, dan organisasional yang wajar dan terukur untuk mencegah akses tidak sah, pengungkapan, perubahan, atau penghancuran data secara melawan hukum, antara lain:</p>
-    <ol>
-      <li><strong>Enkripsi Transmisi Data (<em>Data in Transit</em>):</strong> Seluruh komunikasi data antara perangkat seluler Anda, peramban, bot integrasi, dan server Hepeng History dilindungi menggunakan protokol enkripsi standar industri <strong>HTTPS / TLS (Transport Layer Security)</strong> versi terkini.</li>
-      <li><strong>Pengamanan Kredensial (<em>Password Hashing</em>):</strong> Kata sandi Akun Anda tidak pernah disimpan dalam bentuk teks biasa (<em>plaintext</em>), melainkan diproses menggunakan algoritma <em>cryptographic hashing</em> satu arah yang kuat dengan <em>salt</em> unik. Log aktivitas pun tidak pernah merekam kata sandi, kode OTP, maupun rahasia autentikasi sensitif.</li>
-      <li><strong>Isolasi Data Pengguna (<em>Row-Level Security / Access Isolation</em>):</strong> Arsitektur basis data menerapkan pembatasan akses berbasis kepemilikan Akun (<em>access control</em>), sehingga setiap kueri pembacaan atau penulisan data terikat secara ketat pada identitas Akun Anda.</li>
-      <li><strong>Perlindungan Antarmuka &amp; API:</strong> Penerapan validasi token autentikasi, pembatasan laju permintaan (<em>rate limiting</em>), perlindungan anti-<em>brute force</em> pada halaman masuk dan verifikasi OTP, validasi input untuk mencegah injeksi kode, serta manajemen kunci rahasia (<em>secret management</em>) secara terpisah dari kode sumber aplikasi.</li>
-    </ol>
+    <ul>
+      <li><strong>Enkripsi Transmisi Data (Data in Transit):</strong> Seluruh komunikasi data antara perangkat Anda, bot integrasi, dan server Hepeng History dilindungi menggunakan protokol enkripsi standar industri HTTPS / TLS (Transport Layer Security) versi terkini.</li>
+      <li><strong>Pengamanan Kredensial (Password Hashing):</strong> Kata sandi akun Anda tidak pernah disimpan dalam bentuk teks biasa (plaintext), melainkan diproses menggunakan algoritma cryptographic hashing satu arah yang kuat dengan salt unik. Log aktivitas pun tidak pernah merekam kata sandi maupun rahasia autentikasi sensitif.</li>
+      <li><strong>Isolasi Data Pengguna (Row-Level Security / Access Isolation):</strong> Arsitektur basis data menerapkan pembatasan akses berbasis kepemilikan akun (access control), sehingga setiap kueri pembacaan atau penulisan data terikat secara ketat pada identitas akun Anda.</li>
+      <li><strong>Perlindungan Antarmuka &amp; API:</strong> Penerapan validasi token autentikasi, pembatasan laju permintaan (rate limiting), validasi input untuk mencegah injeksi kode, serta manajemen kunci rahasia (secret management) secara terpisah dari kode sumber aplikasi.</li>
+    </ul>
 
-    <h2>Pasal 15. Tata Kelola Log Aktivitas (<em>Audit Trail</em>) dan Masa Retensi</h2>
-    <ol>
-      <li><strong>Tujuan Log Keamanan:</strong> Pencatatan log aktivitas dan alamat IP lengkap bertujuan menjaga integritas sistem, mendeteksi anomali akses, menelusuri potensi penyalahgunaan, serta membuktikan riwayat persetujuan hukum Pengguna sejak pembukaan Akun.</li>
-      <li><strong>Masa Simpan Log (Maksimal 12 Bulan):</strong> Seluruh catatan log aktivitas dan alamat IP disimpan dalam sistem penyimpanan aman selama paling lama <strong>12 (dua belas) bulan</strong> terhitung sejak tanggal pencatatan. Setelah melewati periode 12 bulan tersebut, catatan log akan <strong>dihapus atau dianonimkan secara otomatis</strong> oleh sistem.</li>
-      <li><strong>Masa Simpan Data Keuangan:</strong> Data catatan keuangan Anda disimpan selama Akun Anda berstatus aktif agar Anda dapat mengakses riwayat finansial jangka panjang, kecuali Anda menghapus data tersebut secara manual atau menutup Akun Anda.</li>
-    </ol>
+    <h3>Pasal 10. Tata Kelola Log Aktivitas (Audit Trail) dan Masa Retensi</h3>
+    <p><strong>Tujuan Log Keamanan:</strong> Pencatatan log aktivitas dan alamat IP bertujuan menjaga integritas sistem, mendeteksi anomali akses, menelusuri potensi penyalahgunaan, serta membuktikan riwayat persetujuan hukum pengguna.</p>
+    <p><strong>Masa Simpan Log (Maksimal 12 Bulan):</strong> Seluruh catatan log aktivitas dan alamat IP disimpan dalam sistem penyimpanan aman selama paling lama 12 (dua belas) bulan terhitung sejak tanggal pencatatan. Setelah melewati periode 12 bulan tersebut, catatan log akan dihapus atau dianonimkan secara otomatis oleh sistem.</p>
+    <p><strong>Masa Simpan Data Keuangan:</strong> Data catatan keuangan Anda disimpan selama akun Anda berstatus aktif agar Anda dapat mengakses riwayat finansial jangka panjang, kecuali Anda menghapus data tersebut secara manual atau menghapus akun Anda.</p>
 
-    <h2>Pasal 16. Pembatasan Hak Akses Internal (<em>Role-Based Access Control</em>)</h2>
-    <p>Kami menerapkan prinsip hak akses paling minimal (<em>Principle of Least Privilege</em>):</p>
-    <ol>
-      <li><strong>Isolasi Catatan Keuangan:</strong> Data transaksi, saldo, dan detail keuangan pribadi Anda hanya dapat dibaca oleh Akun Anda sendiri. Pengelola maupun staf operasional tidak membuka atau membaca rincian transaksi pribadi Anda dalam aktivitas operasional sehari-hari.</li>
-      <li><strong>Akses Super Admin:</strong> Catatan log aktivitas teknis dan alamat IP hanya dapat diakses oleh <strong>Super Admin</strong> yang ditunjuk secara terbatas apabila diperlukan untuk keperluan investigasi insiden keamanan siber, penanganan penyalahgunaan sistem, pemulihan bencana (<em>disaster recovery</em>), atau pemenuhan perintah hukum yang sah.</li>
-      <li><strong>Akses Peran Admin &amp; Support:</strong> Peran <em>Admin</em> dan <em>Support</em> hanya dibekali hak akses administratif terbatas sesuai cakupan tugas teknisnya (seperti memeriksa status aktif Akun atau membantu kendala teknis atas permintaan langsung dari Anda). Setiap tindakan administratif yang dijalankan oleh <em>Super Admin</em>, <em>Admin</em>, maupun <em>Support</em> turut dicatat secara otomatis di dalam log audit internal untuk pengawasan akuntabilitas.</li>
-    </ol>
+    <h3>Pasal 11. Pembatasan Hak Akses Internal (Role-Based Access Control)</h3>
+    <p>Kami menerapkan prinsip hak akses paling minimal (Principle of Least Privilege):</p>
+    <ul>
+      <li><strong>Isolasi Catatan Keuangan:</strong> Data transaksi, saldo, dan detail keuangan pribadi Anda hanya dapat dibaca oleh akun Anda sendiri. Pengelola maupun staf operasional tidak membuka atau membaca rincian transaksi pribadi Anda dalam aktivitas operasional sehari-hari.</li>
+      <li><strong>Akses Super Admin:</strong> Catatan log aktivitas teknis dan alamat IP hanya dapat diakses oleh Super Admin yang ditunjuk secara terbatas apabila diperlukan untuk keperluan investigasi insiden keamanan siber, penanganan penyalahgunaan sistem, pemulihan bencana (disaster recovery), atau pemenuhan perintah hukum yang sah.</li>
+      <li><strong>Akses Peran Admin &amp; Support:</strong> Peran Admin dan Support hanya dibekali hak akses administratif terbatas sesuai cakupan tugas teknisnya (seperti memeriksa status aktif akun atau membantu kendala teknis atas permintaan langsung dari Anda). Setiap tindakan administratif yang dijalankan oleh Super Admin, Admin, maupun Support turut dicatat secara otomatis di dalam log audit internal untuk pengawasan akuntabilitas.</li>
+    </ul>
 
-    <h2>Pasal 17. Prosedur Penutupan Akun dan Anonimisasi Data</h2>
-    <ol>
-      <li><strong>Mekanisme Penutupan Akun:</strong> Anda dapat mengajukan penutupan dan penghapusan Akun secara mandiri melalui menu pengaturan Akun di dalam aplikasi (apabila tersedia) atau dengan menghubungi kanal resmi pengelola Hepeng History. Sebelum penutupan diproses, sistem dapat meminta verifikasi identitas ulang untuk memastikan permohonan benar-benar berasal dari pemilik Akun yang sah.</li>
-      <li><strong>Penghapusan Permanen Data Keuangan:</strong> Setelah permintaan penutupan Akun diverifikasi dan diproses, seluruh data profil serta catatan keuangan Anda (dompet, riwayat transaksi, anggaran, utang-piutang, dan lampiran terkait) akan <strong>dihapus secara permanen</strong> dari basis data aktif Kami. Data yang telah dihapus tidak dapat dipulihkan kembali (<em>irreversible</em>).</li>
-      <li><strong>Pelepasan Identitas (<em>Unlinking</em>) pada Log Keamanan:</strong> Untuk menjaga keutuhan jejak audit keamanan sistem dan pencegahan penyalahgunaan berulang, <strong>ID pengguna, alamat email, dan seluruh pengenal pribadi Anda akan dilepaskan (<em>unlinked</em> / dianonimkan)</strong> dari catatan log aktivitas teknis. Data teknis anonim (waktu kejadian, jenis aksi, status, dan alamat IP) tetap dipertahankan secara terpisah dari identitas pribadi hingga sisa masa simpan <strong>12 bulan</strong> berakhir, lalu dihapus secara otomatis.</li>
-    </ol>
+    <h3>Pasal 12. Penghapusan Akun dan Prosedur Anonimisasi</h3>
+    <p><strong>Mekanisme Penghapusan:</strong> Anda dapat mengajukan penghapusan akun secara mandiri melalui menu pengaturan akun (apabila tersedia) atau dengan menghubungi kanal resmi pengelola Hepeng History.</p>
+    <p><strong>Penghapusan Permanen Data Keuangan:</strong> Setelah permintaan penghapusan akun diverifikasi dan diproses, seluruh data profil serta catatan keuangan Anda (dompet, riwayat transaksi, anggaran, utang-piutang, dan lampiran terkait) akan dihapus secara permanen dari basis data aktif Kami. Data yang telah dihapus tidak dapat dipulihkan kembali.</p>
+    <p><strong>Pelepasan Identitas (Unlinking) pada Log Keamanan:</strong> Untuk menjaga keutuhan jejak audit keamanan sistem dan pencegahan penyalahgunaan berulang, ID pengguna, email, dan seluruh pengenal pribadi Anda akan dilepaskan (unlinked / dianonimkan) dari catatan log aktivitas teknis. Data teknis anonim (waktu kejadian, jenis aksi, status, dan alamat IP) tetap dipertahankan secara terpisah dari identitas pribadi hingga sisa masa simpan 12 bulan berakhir, lalu dihapus secara otomatis.</p>
 
-    <h2>Pasal 18. Penanganan Insiden dan Kegagalan Pelindungan Data</h2>
+    <h3>Pasal 13. Penanganan Insiden dan Kegagalan Pelindungan Data</h3>
     <p>Apabila terjadi insiden keamanan siber atau kegagalan pelindungan data pribadi yang berdampak pada kerahasiaan, integritas, atau ketersediaan Data Pribadi Anda, Kami berkomitmen untuk:</p>
-    <ol>
-      <li>Segera melakukan investigasi teknis, isolasi sistem terdampak, dan langkah pemulihan (<em>remediation</em>);</li>
-      <li>Menyampaikan pemberitahuan secara tertulis kepada Anda dan/atau otoritas pengawas yang berwenang paling lambat <strong>3 x 24 jam (72 jam)</strong> sejak kegagalan pelindungan data pribadi diketahui, sesuai ketentuan Pasal 46 UU PDP, yang memuat informasi mengenai data yang terungkap, kapan dan bagaimana insiden terjadi, serta upaya penanganan yang telah dilakukan.</li>
-    </ol>
+    <ul>
+      <li>Segera melakukan investigasi teknis, isolasi sistem terdampak, dan langkah pemulihan (remediation);</li>
+      <li>Menyampaikan pemberitahuan secara tertulis kepada Anda dan/atau otoritas pengawas yang berwenang paling lambat 3 x 24 jam (72 jam) sejak kegagalan pelindungan data pribadi diketahui, sesuai ketentuan Pasal 46 UU PDP, yang memuat informasi mengenai data yang terungkap, kapan dan bagaimana insiden terjadi, serta upaya penanganan yang telah dilakukan.</li>
+    </ul>
 
-    <div class="bagian-title">Bagian VI · Ketentuan Umum, Batasan Tanggung Jawab, dan Penutup</div>
+    <h2>BAGIAN V: KETENTUAN UMUM, BATASAN TANGGUNG JAWAB, DAN PENUTUP</h2>
 
-    <h2>Pasal 19. Ketersediaan Layanan dan Pemeliharaan Sistem</h2>
-    <ol>
-      <li><strong>Penyediaan “Sebagaimana Adanya”:</strong> Layanan disediakan dalam kondisi <em>“sebagaimana adanya”</em> (<em>as is</em>) dan <em>“sebagaimana tersedia”</em> (<em>as available</em>).</li>
-      <li><strong>Pemeliharaan &amp; Gangguan Eksternal:</strong> Kami senantiasa berupaya menjaga keandalan, kecepatan, dan waktu aktif (<em>uptime</em>) Layanan secara maksimal. Namun, Kami tidak menjamin bahwa Layanan akan selalu bebas sepenuhnya dari gangguan jaringan, <em>bug</em>, pemeliharaan sistem terjadwal/darurat, maupun gangguan pada layanan pihak ketiga yang terintegrasi (seperti gangguan server Telegram, penyedia jaringan seluler/internet, atau penyedia komputasi awan).</li>
-    </ol>
+    <h3>Pasal 14. Ketersediaan Layanan dan Pemeliharaan Sistem</h3>
+    <ul>
+      <li><strong>Penyediaan "Sebagaimana Adanya":</strong> Layanan disediakan dalam kondisi "sebagaimana adanya" (as is) dan "sebagaimana tersedia" (as available).</li>
+      <li><strong>Pemeliharaan &amp; Gangguan Eksternal:</strong> Kami senantiasa berupaya menjaga keandalan, kecepatan, dan waktu aktif (uptime) Layanan secara maksimal. Namun, Kami tidak menjamin bahwa Layanan akan selalu bebas sepenuhnya dari gangguan jaringan, bug, pemeliharaan sistem terjadwal/darurat, maupun gangguan pada layanan pihak ketiga yang terintegrasi (seperti gangguan server Telegram, penyedia jaringan internet, atau penyedia komputasi awan).</li>
+    </ul>
 
-    <h2>Pasal 20. Batasan Tanggung Jawab (<em>Limitation of Liability</em>)</h2>
+    <h3>Pasal 15. Batasan Tanggung Jawab (Limitation of Liability)</h3>
     <p>Sejauh diizinkan oleh hukum yang berlaku di Negara Republik Indonesia, pengelola dan pengembang Hepeng History tidak bertanggung jawab atas kerugian tidak langsung, kerugian insidental, kerugian konsekuensial, kehilangan peluang bisnis, maupun kerugian finansial yang timbul dari:</p>
-    <ol>
+    <ul>
       <li>Keputusan pengelolaan keuangan, investasi, pengeluaran, atau utang-piutang yang Anda ambil berdasarkan catatan, grafik, maupun saran AI di dalam Layanan;</li>
       <li>Kesalahan input data atau kelalaian Anda dalam memverifikasi hasil pemindaian struk otomatis;</li>
-      <li>Gangguan layanan akibat keadaan kahar (<em>force majeure</em>), termasuk bencana alam, pemadaman listrik massal, gangguan infrastruktur telekomunikasi nasional, perang, huru-hara, atau perubahan kebijakan regulator;</li>
-      <li>Akses tidak sah yang disebabkan oleh kelalaian Pengguna menjaga keamanan perangkat seluler, kode OTP, atau kredensial Akun.</li>
-    </ol>
+      <li>Gangguan layanan akibat keadaan kahar (force majeure), termasuk bencana alam, pemadaman listrik massal, gangguan infrastruktur telekomunikasi nasional, perang, huru-hara, atau perubahan kebijakan regulator;</li>
+      <li>Akses tidak sah yang disebabkan oleh kelalaian Pengguna menjaga keamanan perangkat atau kredensial akun.</li>
+    </ul>
 
-    <h2>Pasal 21. Perubahan Dokumen dan Pembaruan Persetujuan</h2>
-    <ol>
-      <li>Kami berhak melakukan pembaruan, penambahan, atau penyesuaian terhadap Syarat &amp; Ketentuan maupun Kebijakan Privasi ini dari waktu ke waktu guna mengikuti perkembangan fitur Layanan, peningkatan standar keamanan, maupun perubahan peraturan perundang-undangan.</li>
-      <li>Setiap perubahan material akan disertai dengan pembaruan <strong>Kode Dokumen</strong> dan <strong>Tanggal Berlaku</strong> di bagian atas halaman ini.</li>
-      <li>Pada saat Anda melakukan proses masuk (<em>login</em>) berikutnya setelah perubahan diberlakukan, sistem akan menampilkan pemberitahuan pembaruan dokumen dan meminta persetujuan eksplisit Anda sebelum Anda dapat melanjutkan penggunaan Layanan.</li>
-    </ol>
+    <h3>Pasal 16. Perubahan Dokumen dan Pembaruan Persetujuan</h3>
+    <p>Kami berhak melakukan pembaruan, penambahan, atau penyesuaian terhadap Syarat &amp; Ketentuan maupun Kebijakan Privasi ini dari waktu ke waktu guna mengikuti perkembangan fitur Layanan, peningkatan standar keamanan, maupun perubahan peraturan perundang-undangan.</p>
+    <p>Setiap perubahan material akan disertai dengan pembaruan Kode Versi Dokumen dan Tanggal Berlaku di bagian atas halaman ini.</p>
+    <p>Pada saat Anda melakukan proses masuk (login) berikutnya setelah perubahan diberlakukan, sistem akan menampilkan pemberitahuan pembaruan dokumen dan meminta persetujuan eksplisit Anda sebelum Anda dapat melanjutkan penggunaan Layanan.</p>
 
-    <h2>Pasal 22. Hukum yang Berlaku dan Penyelesaian Perselisihan</h2>
-    <ol>
-      <li>Perjanjian ini diatur, ditafsirkan, dan dilaksanakan berdasarkan hukum yang berlaku di <strong>Negara Republik Indonesia</strong>.</li>
-      <li>Apabila timbul perselisihan, perbedaan penafsiran, atau sengketa sehubungan dengan pembukaan Akun, penggunaan Layanan, atau pelaksanaan ketentuan dalam dokumen ini, Anda dan Kami sepakat untuk mengutamakan penyelesaian secara <strong>musyawarah untuk mufakat</strong> dalam jangka waktu paling lama 30 (tiga puluh) hari kalender sejak pemberitahuan sengketa diterima.</li>
-      <li>Apabila penyelesaian secara musyawarah tidak mencapai kesepakatan, sengketa akan diselesaikan melalui mekanisme penyelesaian sengketa sesuai ketentuan hukum yang berlaku di wilayah yurisdiksi Republik Indonesia.</li>
-    </ol>
+    <h3>Pasal 17. Hukum yang Berlaku dan Penyelesaian Perselisihan</h3>
+    <p>Dokumen ini diatur, ditafsirkan, dan dilaksanakan berdasarkan hukum yang berlaku di Negara Republik Indonesia.</p>
+    <p>Apabila timbul perselisihan, perbedaan penafsiran, atau sengketa sehubungan dengan penggunaan Layanan atau pelaksanaan ketentuan dalam dokumen ini, Anda dan Kami sepakat untuk mengutamakan penyelesaian secara musyawarah untuk mufakat dalam jangka waktu paling lama 30 (tiga puluh) hari kalender sejak pemberitahuan sengketa diterima.</p>
+    <p>Apabila penyelesaian secara musyawarah tidak mencapai kesepakatan, sengketa akan diselesaikan melalui mekanisme penyelesaian sengketa sesuai ketentuan hukum yang berlaku di wilayah yurisdiksi Republik Indonesia.</p>
 
-    <h2>Pasal 23. Kontak Resmi dan Layanan Pelindungan Data</h2>
-    <p>Apabila Anda memiliki pertanyaan mengenai isi dokumen ini, ingin mengajukan permintaan akses/ekspor atau penutupan Akun dan penghapusan data pribadi sesuai UU PDP, melaporkan kehilangan perangkat seluler atau dugaan pelanggaran keamanan Akun, atau menyampaikan keluhan layanan, silakan hubungi pengelola <strong>Hepeng History</strong> melalui kanal komunikasi resmi (menu Bantuan/Kontak di dalam aplikasi atau alamat email dukungan resmi yang tercantum pada halaman utama Layanan).</p>
-
-    <div class="penutup">
-      Dengan mencentang kotak persetujuan, menekan tombol <strong>“Daftar”</strong>, <strong>“Buka Akun”</strong>, atau <strong>“Saya Setuju”</strong> pada aplikasi Hepeng History, Anda menyatakan telah membaca dengan saksama, memahami, dan menyetujui seluruh ketentuan dari Pasal 1 sampai dengan Pasal 23 di atas sebagai perjanjian elektronik yang sah atas dokumen versi <code>LEG-TOS-PDP/HH/XI/2026-V2</code>.
-    </div>
-  </article>
-</main>
-<footer class="doc-footer">
-  <div class="doc-footer-inner">
-    <span>HEPENG HISTORY · PERJANJIAN ELEKTRONIK PEMBUKAAN AKUN &amp; PELINDUNGAN DATA</span>
-    <span>LEG-TOS-PDP/HH/XI/2026-V2 · Berlaku 29 November 2026</span>
+    <h3>Pasal 18. Kontak Resmi dan Layanan Pelindungan Data</h3>
+    <p>Apabila Anda memiliki pertanyaan mengenai isi dokumen ini, ingin mengajukan permintaan akses/ekspor atau penghapusan data pribadi sesuai UU PDP, melaporkan dugaan pelanggaran keamanan akun, atau menyampaikan keluhan layanan, silakan hubungi pengelola Hepeng History melalui kanal komunikasi resmi (menu Bantuan/Kontak di dalam aplikasi atau alamat email dukungan resmi yang tercantum pada halaman utama Layanan).</p>
+    <p>Dengan menekan tombol "Saya Setuju" atau melanjutkan penggunaan Layanan, Anda menyatakan telah membaca seluruh Pasal 1 sampai dengan Pasal 18 di atas dan memberikan persetujuan sah Anda atas versi TOS-PRIVASI-2026-11-29-FULL.</p>
   </div>
-</footer>
+</main>
 </body>
 </html>
