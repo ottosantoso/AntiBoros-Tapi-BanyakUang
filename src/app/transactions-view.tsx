@@ -204,6 +204,21 @@ export function TransactionsView({
     [filtered, transferRows],
   );
 
+  // Total pengeluaran riil per dompet (ikut filter yang aktif). Transfer keluar dan koreksi saldo tidak dihitung.
+  const outflowByWallet = useMemo(() => {
+    const perDompet = new Map<string, { total: number; count: number }>();
+    for (const tx of filtered) {
+      if (!isPengeluaranRiil(tx)) continue;
+      const entry = perDompet.get(tx.dompet) ?? { total: 0, count: 0 };
+      entry.total += tx.nominal;
+      entry.count += 1;
+      perDompet.set(tx.dompet, entry);
+    }
+    const rows = Array.from(perDompet, ([dompet, v]) => ({ dompet, ...v })).sort((a, b) => b.total - a.total);
+    const grandTotal = rows.reduce((sum, r) => sum + r.total, 0);
+    return { rows, grandTotal };
+  }, [filtered]);
+
   // Klik header kolom: kolom yang sama membalik arah, kolom lain mulai dari arah yang paling masuk akal.
   const handleSort = (kolom: SortKey) => {
     if (kolom === sortKey) {
@@ -531,6 +546,8 @@ export function TransactionsView({
             />
           </div>
 
+          <OutflowByWalletCard data={outflowByWallet} loading={loading} />
+
           <Card className="rounded-2xl border-[#dbeafe] bg-white p-3 shadow-[0_6px_18px_rgba(30,64,175,0.06)] md:p-4">
             <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
               <div className="relative min-w-0 flex-1">
@@ -799,6 +816,70 @@ const TONE_STYLE = {
   net: { card: 'border-[#a7f3d0] bg-gradient-to-br from-white to-[#ecfdf5]', icon: 'bg-[#d1fae5] text-[#059669]', stroke: '#059669', value: 'text-[#047857]' },
   transfer: { card: 'border-[#ddd6fe] bg-gradient-to-br from-white to-[#f5f3ff]', icon: 'bg-[#ede9fe] text-[#7c3aed]', stroke: '#7c3aed', value: 'text-[#172554]' },
 } as const;
+
+function OutflowByWalletCard({
+  data,
+  loading,
+}: {
+  data: { rows: { dompet: string; total: number; count: number }[]; grandTotal: number };
+  loading: boolean;
+}) {
+  const max = data.rows[0]?.total ?? 0;
+  return (
+    <Card className="rounded-2xl border-[#fecdd3] bg-white p-4 shadow-[0_6px_18px_rgba(190,18,60,0.05)]">
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-center gap-3">
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#ffe4e6] text-[#be123c]">
+            <ArrowUpRight className="h-5 w-5" strokeWidth={2.4} />
+          </span>
+          <div>
+            <p className="text-xs font-bold text-[#172554]">Total Keluar per Dompet</p>
+            <p className="text-[11px] font-medium text-[#5b6f99]">Pengeluaran riil, mengikuti filter yang aktif</p>
+          </div>
+        </div>
+        {loading ? (
+          <Skeleton className="h-8 w-40" />
+        ) : (
+          <p className="font-display text-[22px] font-extrabold tracking-[-0.04em] tnum text-[#be123c] md:text-[25px]">
+            {formatIDR(data.grandTotal)}
+          </p>
+        )}
+      </div>
+
+      {loading ? (
+        <div className="mt-4 space-y-2">
+          <Skeleton className="h-9 w-full" />
+          <Skeleton className="h-9 w-full" />
+        </div>
+      ) : data.rows.length === 0 ? (
+        <p className="mt-4 text-xs font-medium text-[#5b6f99]">Belum ada pengeluaran pada filter ini.</p>
+      ) : (
+        <ul className="mt-4 space-y-2.5">
+          {data.rows.map((row) => {
+            const persen = data.grandTotal > 0 ? Math.round((row.total / data.grandTotal) * 100) : 0;
+            const lebar = max > 0 ? (row.total / max) * 100 : 0;
+            return (
+              <li key={row.dompet}>
+                <div className="flex items-center justify-between gap-3 text-xs">
+                  <span className="min-w-0 truncate font-bold text-[#172554]">
+                    {row.dompet}
+                    <span className="ml-2 font-medium text-[#5b6f99]">
+                      {row.count} transaksi · {persen}%
+                    </span>
+                  </span>
+                  <span className="shrink-0 font-extrabold tnum text-[#be123c]">{formatIDR(row.total)}</span>
+                </div>
+                <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[#fff1f2]">
+                  <div className="h-full rounded-full bg-gradient-to-r from-[#fb7185] to-[#e11d48]" style={{ width: `${lebar}%` }} />
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </Card>
+  );
+}
 
 function StatCard({
   label,
