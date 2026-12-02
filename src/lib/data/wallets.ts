@@ -87,6 +87,16 @@ export async function updateWalletRow(id: string, input: WalletEditInput): Promi
   return { success: true, error: null };
 }
 
+/**
+ * Mengatur saldo dompet ke nilai yang diinput. Hanya saldo awal yang berubah (lewat fungsi database),
+ * jadi tidak ada transaksi penyesuaian baru dan riwayat transaksi tidak ikut berubah.
+ */
+export async function ubahSaldoDompet(id: string, saldoBaru: number): Promise<WriteResult> {
+  const { error } = await supabase.rpc('ubah_saldo_dompet', { p_wallet: id, p_saldo_baru: saldoBaru });
+  if (error) return { success: false, error: error.message };
+  return { success: true, error: null };
+}
+
 /** Cari dompet dengan nama yang sama (tanpa membedakan huruf besar kecil), aktif maupun arsip. */
 export async function findWalletsByName(
   nama: string,

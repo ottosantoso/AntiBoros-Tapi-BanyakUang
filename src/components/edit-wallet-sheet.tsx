@@ -22,16 +22,14 @@ import {
   SheetTitle,
 } from '@/components/ui/sheet';
 import {
-  fetchSubkategori,
-  insertTransaction,
-  matchSubkategori,
+  ubahSaldoDompet,
   uploadWalletLogo,
   type WalletEditInput,
   type WriteResult,
 } from '@/lib/data';
 import { formatIDR } from '@/lib/format';
 import { normalizeLogo } from '@/lib/logo';
-import type { TransactionType, Wallet } from '@/lib/types';
+import type { Wallet } from '@/lib/types';
 import { BANK_PROVIDERS, EWALLET_PROVIDERS, OTHER_PROVIDER_CODE, providerLogo } from '@/lib/wallet-providers';
 import { cn } from '@/lib/utils';
 
@@ -69,11 +67,6 @@ function parseSaldoInput(raw: string): number | null {
   const n = Number(digits);
   if (!Number.isSafeInteger(n)) return null;
   return negatif ? -n : n;
-}
-
-/** Tanggal hari ini di zona Jakarta, format YYYY-MM-DD. */
-function tanggalHariIni(): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date());
 }
 
 interface EditWalletSheetProps {
@@ -184,23 +177,11 @@ export function EditWalletSheet({ wallet, onClose, editWallet, onSubmitted }: Ed
         return;
       }
 
-      // Saldo tidak ditulis langsung (ditolak database). Selisihnya dicatat sebagai transaksi penyesuaian,
-      // sehingga trigger saldo dan riwayat tetap sinkron.
-      const selisih = saldoBaru - wallet.saldo;
-      if (selisih !== 0) {
-        const tipeAdj = (selisih > 0 ? 'Pemasukan' : 'Pengeluaran') as TransactionType;
-        const sub = matchSubkategori(await fetchSubkategori(), 'Penyesuaian Saldo', tipeAdj);
-        const adj = await insertTransaction({
-          tanggal: tanggalHariIni(),
-          deskripsi: 'Penyesuaian saldo',
-          tipe: tipeAdj,
-          nominal: Math.abs(selisih),
-          walletId: wallet.id,
-          kategori: sub?.kategori ?? 'Penyesuaian Saldo',
-          subkategoriId: sub?.id ?? null,
-        });
-        if (!adj.success) {
-          toast.error('Data dompet tersimpan, tetapi saldo belum diubah', { description: adj.error ?? undefined });
+      // Saldo diatur lewat saldo awal dompet, tanpa membuat transaksi. Riwayat transaksi tidak berubah.
+      if (saldoBaru !== wallet.saldo) {
+        const atur = await ubahSaldoDompet(wallet.id, saldoBaru);
+        if (!atur.success) {
+          toast.error('Data dompet tersimpan, tetapi saldo belum diubah', { description: atur.error ?? undefined });
           onSubmitted();
           return;
         }
@@ -317,8 +298,7 @@ export function EditWalletSheet({ wallet, onClose, editWallet, onSubmitted }: Ed
               />
             </div>
             <p className="text-[11px] text-muted-foreground">
-              Jika diubah, selisihnya dicatat sebagai transaksi "Penyesuaian saldo" (pemasukan atau pengeluaran)
-              dan ikut terhitung di laporan.
+              Mengubah saldo mengatur saldo awal dompet. Riwayat transaksi tidak berubah.
             </p>
           </section>
 
