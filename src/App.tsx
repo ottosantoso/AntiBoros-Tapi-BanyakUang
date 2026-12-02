@@ -275,7 +275,7 @@ function ConfigMissing() {
           <AlertTriangle className="h-4 w-4" /> Konfigurasi Supabase belum lengkap
         </p>
         <p className="mt-2">
-          Isi VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY (lihat .env.example), lalu muat ulang halaman.
+          Isi VITE_SUPABASE_URL dan VITE_SUPABASE_PUBLISHABLE_KEY (lihat .env.example), lalu publish ulang aplikasi.
         </p>
       </div>
     </main>
