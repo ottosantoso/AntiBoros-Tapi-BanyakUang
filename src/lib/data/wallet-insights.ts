@@ -70,10 +70,22 @@ interface WalletInsightWalletRow {
   saldo: number | string;
 }
 
+/** Satu edit saldo awal dompet (dari wallet_saldo_log). */
+interface WalletSaldoLogRow {
+  wallet_id: string;
+  selisih: number | string;
+  created_at: string;
+}
+
 /** Tanggal YYYY-MM-DD untuk hari terakhir bulan tertentu (monthOffset 0 = bulan ini). */
 function akhirBulan(now: Date, monthOffset: number): string {
   const d = new Date(now.getFullYear(), now.getMonth() + monthOffset + 1, 0);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/** Tanggal YYYY-MM-DD di zona Jakarta, dari timestamp. */
+function tanggalJakarta(iso: string): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date(iso));
 }
 
 /**
@@ -84,22 +96,25 @@ function akhirBulan(now: Date, monthOffset: number): string {
  */
 export async function fetchWalletInsights(): Promise<WalletInsightsResult> {
   try {
-    const [wRes, tRes, trRes] = await Promise.all([
+    const [wRes, tRes, trRes, lRes] = await Promise.all([
       supabase.from('wallets').select('id,nama,saldo').eq('is_archived', false),
       supabase
         .from('transactions')
         .select('id,tanggal,deskripsi,tipe,nominal,kategori,wallet_id')
         .is('deleted_at', null),
       supabase.from('wallet_transfers').select('id,tanggal,nominal,from_wallet_id,to_wallet_id'),
+      supabase.from('wallet_saldo_log').select('wallet_id,selisih,created_at'),
     ]);
     if (wRes.error) throw wRes.error;
     if (tRes.error) throw tRes.error;
     if (trRes.error) throw trRes.error;
+    if (lRes.error) throw lRes.error;
 
     const wallets = (wRes.data ?? []) as WalletInsightWalletRow[];
     const namaById = new Map(wallets.map((w) => [w.id, w.nama]));
     const txs = (tRes.data ?? []) as WalletInsightTxRow[];
     const transfers = (trRes.data ?? []) as WalletInsightTransferRow[];
+    const logs = (lRes.data ?? []) as WalletSaldoLogRow[];
 
     const now = new Date();
     const awalBulanIni = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`;
@@ -107,9 +122,20 @@ export async function fetchWalletInsights(): Promise<WalletInsightsResult> {
 
     const byWallet: Record<string, WalletInsight> = {};
 
+    // Edit saldo awal per dompet, dengan tanggal lokal Jakarta.
+    const koreksiLogPerDompet = new Map<string, { tanggal: string; efek: number }[]>();
+    for (const l of logs) {
+      const daftar = koreksiLogPerDompet.get(l.wallet_id) ?? [];
+      daftar.push({ tanggal: tanggalJakarta(l.created_at), efek: toNumber(l.selisih) });
+      koreksiLogPerDompet.set(l.wallet_id, daftar);
+    }
+
     for (const w of wallets) {
       const riwayat: WalletRiwayatRow[] = [];
+      // perubahan: semua efek ke saldo (termasuk penyesuaian). perubahanTx: hanya transaksi dan transfer.
       const perubahan: { tanggal: string; efek: number }[] = [];
+      const perubahanTx: { tanggal: string; efek: number }[] = [];
+      const koreksi = koreksiLogPerDompet.get(w.id) ?? [];
 
       for (const t of txs) {
         if (t.wallet_id !== w.id) continue;
@@ -127,6 +153,7 @@ export async function fetchWalletInsights(): Promise<WalletInsightsResult> {
           lawan: null,
         });
         perubahan.push({ tanggal: t.tanggal, efek });
+        if (t.kategori !== 'Penyesuaian Saldo') perubahanTx.push({ tanggal: t.tanggal, efek });
       }
 
       for (const tr of transfers) {
@@ -143,6 +170,7 @@ export async function fetchWalletInsights(): Promise<WalletInsightsResult> {
             lawan: namaById.get(tr.to_wallet_id) ?? null,
           });
           perubahan.push({ tanggal: tr.tanggal, efek: -nominal });
+          perubahanTx.push({ tanggal: tr.tanggal, efek: -nominal });
         } else if (tr.to_wallet_id === w.id) {
           riwayat.push({
             id: tr.id,
@@ -155,20 +183,25 @@ export async function fetchWalletInsights(): Promise<WalletInsightsResult> {
             lawan: namaById.get(tr.from_wallet_id) ?? null,
           });
           perubahan.push({ tanggal: tr.tanggal, efek: nominal });
+          perubahanTx.push({ tanggal: tr.tanggal, efek: nominal });
         }
       }
 
       riwayat.sort((a, b) => (a.tanggal < b.tanggal ? 1 : a.tanggal > b.tanggal ? -1 : 0));
 
       const saldoSekarang = toNumber(w.saldo);
-      // Saldo pada tanggal D = saldo sekarang dikurangi efek setelah D.
+      // Saldo pada tanggal D = saldo sekarang dikurangi semua efek setelah D (transaksi, transfer, dan edit saldo).
+      const semuaEfek = [...perubahan, ...koreksi];
       const efekSejak = (dariTanggal: string) =>
-        perubahan.filter((p) => p.tanggal >= dariTanggal).reduce((s, p) => s + p.efek, 0);
+        semuaEfek.filter((p) => p.tanggal >= dariTanggal).reduce((s, p) => s + p.efek, 0);
       const efekSetelah = (tanggal: string) =>
-        perubahan.filter((p) => p.tanggal > tanggal).reduce((s, p) => s + p.efek, 0);
+        semuaEfek.filter((p) => p.tanggal > tanggal).reduce((s, p) => s + p.efek, 0);
 
       const saldoAwalBulan = saldoSekarang - efekSejak(awalBulanIni);
-      const perubahanBulan = saldoSekarang - saldoAwalBulan;
+      // Perubahan bulan ini hanya dari transaksi dan transfer. Edit saldo dan penyesuaian tidak dihitung.
+      const perubahanBulan = perubahanTx
+        .filter((p) => p.tanggal >= awalBulanIni)
+        .reduce((s, p) => s + p.efek, 0);
       const persenBulan =
         saldoAwalBulan !== 0 ? Math.round((perubahanBulan / Math.abs(saldoAwalBulan)) * 1000) / 10 : null;
 
